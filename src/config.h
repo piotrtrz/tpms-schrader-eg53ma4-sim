@@ -4,6 +4,15 @@
 
 #define FW_VERSION "2.0.0-rc.1"
 
+#ifdef TPMS_STUDIO_B1
+/* U1 ESP32-C3-WROOM-02, U3 E07-400M10S. FIFO polling, no GDO. */
+#define PIN_CC1101_SCK 5
+#define PIN_CC1101_MISO 7
+#define PIN_CC1101_MOSI 6
+#define PIN_CC1101_CS 4
+#define PIN_BUTTON 1
+#define PIN_LED 3
+#else
 /* ESP32-S2-MINI (ESP32-S2FN4R2) + CC1101 433 MHz (3.3 V).
  * GPIO19/20 are native USB, GPIO26-32 serve in-package flash/PSRAM,
  * GPIO45/46 are strapping pins - do not use them for the CC1101. */
@@ -24,6 +33,7 @@
 #define BTN_ACTIVE_LEVEL 0
 /* The S2 Mini's built-in blue LED on GPIO15 is active-high. */
 #define PIN_LED 15
+#endif
 #define LED_ACTIVE_LEVEL 1
 
 /* Options disabled until the hardware is assembled and tested. */

@@ -1,0 +1,7 @@
+(footprint "Antenna_TH" (version 20260206)(generator "pcbnew")(layer "F.Cu")(attr through_hole exclude_from_pos_files)
+(property "Reference" "REF**" (at 0 0 0)(layer "F.Fab")(hide yes)(uuid "f74c8317-fcf1-5036-8bfb-13059cc65153")(effects(font(size 1 1))))
+(property "Value" "REF**" (at 0 2 0)(layer "F.Fab")(hide yes)(uuid "89754cb9-430e-5776-a980-9937ceccb900")(effects(font(size 1 1))))
+(fp_rect(start -0.7 -0.7)(end 0.7 0.7)(stroke(width .05)(type solid))(fill no)(layer "F.Fab")(uuid "1f7ed575-8101-5a5e-8234-637400878ec2"))
+(fp_rect(start -0.8999999999999999 -0.8999999999999999)(end 0.8999999999999999 0.8999999999999999)(stroke(width .05)(type solid))(fill no)(layer "F.CrtYd")(uuid "b11b1d1d-4137-5d25-94c6-7b3a1343f278"))
+(pad "1" thru_hole circle(at 0.0000 0.0000)(size 1.4 1.4)(drill 0.85)(layers "*.Cu" "*.Mask")(uuid "7aaa807e-8f5f-5239-ad54-d72636d3de9f"))
+)

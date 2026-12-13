@@ -23,7 +23,9 @@ bool radio_init(const settings_t *cfg)
 
     ELECHOUSE_cc1101.setSpiPin(PIN_CC1101_SCK, PIN_CC1101_MISO,
                                PIN_CC1101_MOSI, PIN_CC1101_CS);
+#ifdef PIN_CC1101_GDO0
     ELECHOUSE_cc1101.setGDO0(PIN_CC1101_GDO0);
+#endif
     ELECHOUSE_cc1101.Init();
     if (!ELECHOUSE_cc1101.getCC1101()) {
         return false;
@@ -118,5 +120,7 @@ void radio_sleep(void)
     digitalWrite(PIN_CC1101_SCK, LOW);
     pinMode(PIN_CC1101_MOSI, OUTPUT);
     digitalWrite(PIN_CC1101_MOSI, LOW);
+#ifdef PIN_CC1101_GDO0
     pinMode(PIN_CC1101_GDO0, INPUT_PULLDOWN);
+#endif
 }

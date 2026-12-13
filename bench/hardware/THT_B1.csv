@@ -1,0 +1,4 @@
+Wariant,Pozycja,Producent,MPN,Szt na 1 PCB,Szt na 5 PCB,Sklep,Link
+Podstawowy,ANT1,MyAntenna,AILM005,1,5,LCSC C55084675,https://www.lcsc.com/product-detail/C55084675.html
+Opcjonalny SMA bez ANT1,Przewód do U3,ONTECK,IPEX-SMA-150,1,5,TME,https://www.tme.eu/pl/details/ipex-sma-150/kable-polaczeniowe-koncentryczne/onteck/
+Opcjonalny SMA bez ANT1,Antenę z prototypu można wykorzystać po potwierdzeniu SMA męskiego,TE Connectivity,ANT-433-CW-QW-SMA,1,5,TME,https://www.tme.eu/pl/details/ant-433-cw-qw-sma/anteny-rf/linx-technologies-te-connectivity/
