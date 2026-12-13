@@ -183,3 +183,6 @@ Release images are produced by `bash tools/package_release.sh`. The files and
 addresses are described in
 [VALIDATION](docs/VALIDATION.md#artifacts-and-flashing). The release candidate
 does not include a CC1101 test result or a car test.
+
+For the DEV/PROD security plan and `TPSIM-<factory MAC>` serial format, see
+[SECURITY](docs/SECURITY.md).
