@@ -1,0 +1,9 @@
+﻿Pozycja,Ilość,Stawka USD,Koszt USD,Źródło
+Części do montażu,1,34.0373,34.0373,Cost_5.csv
+"PCB dwuwarstwowe, cena od",1,2,2,https://jlcpcb.com/blog/flexible-pcb-cost
+Przygotowanie montażu,1,8.18,8.18,https://jlcpcb.com/help/article/pcb-assembly-price
+Szablon,1,1.53,1.53,https://jlcpcb.com/help/article/pcb-assembly-price
+"Podajniki, bez zwolnień",6,3.07,18.42,https://jlcpcb.com/help/article/pcb-assembly-price
+"Montaż SMT, założono ok. 111 lutów na płytkę",555,0.0016,0.888,https://jlcpcb.com/help/article/pcb-assembly-price
+Sprężynki AILM005 luzem,5,0.1097,0.5485,https://www.lcsc.com/product-detail/C55084675.html
+"Szacunek bez dostaw, podatków i dopłat",5,13.12,65.6,

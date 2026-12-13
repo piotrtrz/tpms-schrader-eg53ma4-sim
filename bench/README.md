@@ -1,5 +1,7 @@
 # TPMS Studio B1
 
+> **Nowsza płytka [B2](hardware/B2/README.md)** ma ochronę ESD, nadzór napięcia i zmienione filtrowanie. [Pakiet B2 do zamówienia](hardware/B2/Studio_B2_order.zip). Dla B2 przewidziano ten sam firmware co dla B1. Poniższe pliki PCB i wycena dotyczą B1.
+
 [Panel demonstracyjny](web/index.html) · [Montaż i przymiar klipsa](Montaz_B1.pdf) · [Schemat](hardware/Schematic.pdf) · [KiCad 10](hardware/Studio.kicad_pro) · [Obudowa ze sprężynką](case/Spring.step)
 
 Prototyp do kontrolowanych prób na stole. Oprogramowanie i dokumentację sprawdzono bez fizycznej płytki. Odbiór przez ECU, zasięg, mechanika i montaż wymagają próby. **Do wyceny i przeglądu DFM.** Bez zamówienia.
@@ -120,7 +122,22 @@ Do JLCPCB użyj razem [Gerberów i wierceń](hardware/JLCPCB/FAB_B1_DFM.zip), [B
 
 [Moduł Ebyte z CC1101](https://jlcpcb.com/partdetail/C2965513) kosztował 2,5044 USD, [sam układ TI](https://jlcpcb.com/partdetail/C29953) 1,9539 USD. Różnica dla pięciu sztuk to 2,75 USD przed doliczeniem kwarcu, [dopasowania RF](https://www.ti.com/lit/ds/symlink/cc1101.pdf), montażu i pomiarów. Dla tej serii wybrałem moduł SMD. Nie ma płytki stykowej, listew ani połączeń przewodowych między U1 i U3. Stabilizator [AP2112K](https://www.diodes.com/datasheet/download/AP2112.pdf) ma wydajność znamionową 600 mA. Na próbce trzeba sprawdzić temperaturę i zapad napięcia przy jednoczesnej pracy Wi-Fi i radia.
 
-**Przed zatwierdzeniem podglądu JLCPCB** sprawdź J1 otworem w dół, U1 anteną do góry, U3 z IPX u góry po prawej i pinem 1 u góry po lewej, D1 katodą do góry, SW1 stykami po bokach oraz pin 1 U2 u góry po lewej. CPL uwzględnia środek korpusu U1 przesunięty o 3,1 mm względem początku footprintu KiCad. Zweryfikuj fabryczne obroty względem padów, możliwość montażu U1 z występem anteny, obrys J1, szyny technologiczne i pola pasty. [Dokumentacja Ebyte, rozdział 3.2](https://datasheet.lcsc.com/datasheet/pdf/63b1f8011a51eb43ce3099b13025400a.pdf?productCode=C5844213) obejmuje oba rozmiary. Dla U3 użyto 14 × 20 mm, 22 pola. Przed produkcją zatwierdź footprint z dostawcą, zwłaszcza że wymiary dotyczą serii modułów.
+### Kontrola pozycji w JLCPCB
+
+Wczytaj [CPL B1](hardware/JLCPCB/CPL_B1.csv) razem z dotychczasowym BOM. Jeśli w starym podglądzie U1 miał Mid Y −84,000 mm, zastąp listę pozycji. Nie dodawaj ponownie poniższych korekt w edytorze. Wszystkie 21 elementów pozostaje w montażu JLCPCB, w tym SW1, J1 i U2. ANT1 dolutuj ręcznie.
+
+| Element | Mid X / Mid Y w mm | Obrót CPL | Widok z góry z USB na dole |
+|---|---|---:|---|
+| U1 C2934560 | 134,000 / −87,100 | 0° | Oba rzędy po 9 wyprowadzeń na padach, antena wystaje ok. 6 mm ponad górną krawędź PCB. |
+| U2 C51118 | 110,800 / −106,800 | 270° | Trzy piny po lewej, dwa po prawej. Pin 1 u góry po lewej. |
+| U3 C2965513 | 110,150 / −91,700 | 180° | IPX u góry po prawej, pin 1 u góry po lewej, 11 wyprowadzeń po każdej stronie. |
+| J1 C2988369 | 122,250 / −106,025 | 0° | Gniazdo skierowane w dół. Dwa kołki w otworach i cztery łapki w szczelinach. |
+
+Współrzędne bazują na środkach pól z bibliotek EasyEDA dla wskazanych kodów części. Dla U1 punktem odniesienia jest środek rzędów padów. Biblioteka uwzględnia już przesunięcie korpusu o 3,1 mm. Dla U3 odległość pierwszego padu od początku biblioteki wynosi 8,5 mm, w KiCad 9 mm. Dla J1 rząd styków znajduje się odpowiednio 2,4 i 3,725 mm od początku. [Dodatnie kąty CPL](https://jlcpcb.com/help/article/pick-place-file-for-pcb-assembly) oznaczają obrót przeciwny do ruchu wskazówek zegara.
+
+Sprawdź jeszcze D1 katodą do góry i SW1 stykami po bokach. W podglądzie 2D porównaj wyprowadzenia z polami, a w 3D położenie anteny i gniazda z obrysem PCB. Przed produkcją potwierdź dopasowanie w JLCPCB, w tym szyny technologiczne i pola pasty. [JLCPCB opisuje różnice orientacji bibliotek](https://jlcpcb.com/help/article/pcb-assembly-faqs-part-2).
+
+[Dokumentacja Ebyte, rozdział 3.2](https://datasheet.lcsc.com/datasheet/pdf/63b1f8011a51eb43ce3099b13025400a.pdf?productCode=C5844213) obejmuje oba rozmiary. Dla U3 użyto 14 × 20 mm, 22 pola. Przed produkcją zatwierdź footprint z dostawcą, zwłaszcza że wymiary dotyczą serii modułów.
 
 ## Antena i obudowa
 

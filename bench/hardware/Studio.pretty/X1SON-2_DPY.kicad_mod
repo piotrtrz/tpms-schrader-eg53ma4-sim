@@ -1,0 +1,8 @@
+(footprint "X1SON-2_DPY" (version 20260206)(generator "pcbnew")(layer "F.Cu")(attr smd)
+(property "Reference" "REF**" (at 0 0 0)(layer "F.Fab")(hide yes)(uuid "09060631-3123-511f-bba7-766eaac71b49")(effects(font(size 1 1))))
+(property "Value" "REF**" (at 0 2 0)(layer "F.Fab")(hide yes)(uuid "f84a12eb-67bc-5579-bba4-bd089f065a97")(effects(font(size 1 1))))
+(fp_rect(start -0.5 -0.3)(end 0.5 0.3)(stroke(width 0.05)(type solid))(fill no)(layer "F.Fab")(uuid "58da59ed-36d6-54bf-b12d-15305d97d85e"))
+(fp_rect(start -0.65 -0.45)(end 0.65 0.45)(stroke(width 0.05)(type solid))(fill no)(layer "F.CrtYd")(uuid "4d1d6375-9e6c-56fa-a6bd-fbe127db6ab3"))
+(pad "1" smd roundrect(at -0.35 0)(size 0.3 0.5)(layers "F.Cu" "F.Paste" "F.Mask")(roundrect_rratio 0.12)(uuid "67555130-2962-5812-a025-2d77628cd885"))
+(pad "2" smd roundrect(at 0.35 0)(size 0.3 0.5)(layers "F.Cu" "F.Paste" "F.Mask")(roundrect_rratio 0.12)(uuid "ea049ca8-6ec8-57cf-bd47-dfb101c981e6"))
+)
