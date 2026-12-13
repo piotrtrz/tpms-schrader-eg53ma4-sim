@@ -9,33 +9,49 @@ Prototyp do kontrolowanych prób na stole. Oprogramowanie i dokumentację sprawd
 Otwórz lokalnie [web/index.html](web/index.html) w przeglądarce. Nie wymaga instalacji, serwera ani dostępu do internetu. Podczas pracy nad panelem uruchom w katalogu bench polecenie `python3 preview.py` i otwórz [demo bez pamięci podręcznej](http://127.0.0.1:8734/). Po zmianach odśwież kartę. W bieżącej wersji pod nagłówkiem „Ciśnienie w czterech kołach” są zawsze cztery pola ciśnienia.
 
 1. Zawsze działają cztery czujniki w kolejności lewy przód, prawy przód, prawy tył, lewy tył. Panel i firmware ignorują wcześniejszy wybór liczby czujników przy odczycie zapisanych ciśnień.
-2. Ustaw osobno ciśnienie od 0 do 5 bar. Działa przecinek i kropka, korekta o 5 kPa oraz przełącznik bar/kPa. Kliknięcie koła wybiera pole. Zapisz ustawienia. W demo trafiają do przeglądarki, na płytce do NVS.
-3. Uruchom automatyczne parowanie albo przechodź przez koła ręcznie. Podświetlenie oznacza aktywny krok. Demo odwzorowuje kolejność i czas. Po odświeżeniu strony demo wraca do spoczynku. Oprogramowanie ESP utrzymuje stan niezależnie od strony.
+2. Wybierz „Zatrzymaj wysyłkę”. Ustaw osobno ciśnienie od 0 do 5 bar. Działa przecinek i kropka, korekta o 5 kPa oraz przełącznik bar/kPa. Kliknięcie koła wybiera pole. Zapisz ustawienia. W demo trafiają do przeglądarki, na płytce do NVS.
+3. Uruchom automatyczne parowanie albo przechodź przez koła ręcznie. Podświetlenie oznacza aktywny krok. Demo odwzorowuje kolejność i czas. Odświeżenie demo symuluje włączenie zasilania i uruchamia cykl 30 s. Demo nie nadaje i nie symuluje wyłączania Wi-Fi. Oprogramowanie ESP utrzymuje stan niezależnie od strony.
 
 ## Obsługa stanowiska
 
-Po uruchomieniu B1 czeka na polecenie. Pojedynczy klik w spoczynku nie uruchamia parowania ani nadawania. Przycisk trzymany podczas włączania zasilania trzeba najpierw zwolnić.
+**B1 nadaje od razu po włączeniu zasilania.** Przed włączeniem przygotuj izolowane stanowisko z anteną lub właściwym torem pomiarowym. B1 odczytuje z pamięci cztery ID oraz ciśnienia, wysyła pierwszy komplet i powtarza go co 30 s. Na nowej płytce każde koło ma 2,60 bar. Pojedynczy klik w spoczynku nie uruchamia parowania ani nadawania. Przycisk trzymany podczas włączania zasilania trzeba najpierw zwolnić.
 
 | Sterowanie | Działanie |
 |---|---|
-| Przytrzymaj NEXT przez 5 s w spoczynku lub wybierz „Parowanie” w WWW | Od razu rozpoczyna się wysyłka pierwszego koła. Zwolnienie przycisku nie zmienia koła. |
-| Krótko naciśnij NEXT podczas parowania lub wybierz „Następne koło” | Urządzenie przechodzi do następnego koła, wysyła jego serię od razu i powtarza co 2 s. |
+| Przytrzymaj NEXT przez 5 s w dowolnym trybie lub wybierz „Parowanie” w WWW w spoczynku | Parowanie ręczne zawsze zaczyna się od lewego przodu z nowym limitem 60 s. Zwolnienie przycisku nie zmienia koła. |
+| Krótko naciśnij NEXT podczas parowania ręcznego lub wybierz „Następne koło” | Urządzenie przechodzi do następnego koła, wysyła jego serię od razu i powtarza co 2 s. |
 | Na ostatnim kole krótko naciśnij NEXT lub wybierz „Włącz cykl 30 s” | Kończy parowanie. Pierwszy komplet czterech kół zostanie wysłany po 30 s, kolejne co 30 s. |
 | „Automatyczne parowanie” w WWW | Jeden przebieg automatyczny, 6 s na koło. Urządzenie wraca do spoczynku po 24 s. |
-| Podczas pracy przytrzymaj NEXT przez 1,5 s lub zatrzymaj wysyłkę w WWW | Przerywa parowanie ręczne, automatyczne lub wysyłkę cykliczną. Trwająca ramka może dobiec końca. Zwolnij przycisk przed nowym uruchomieniem. |
+| „Zatrzymaj wysyłkę” lub „Przerwij” w WWW | Zatrzymuje cykl lub parowanie. Trwająca ramka może dobiec końca. Przytrzymanie NEXT od 1,5 s do poniżej 5 s nie ma przypisanej akcji. |
+| „Włącz cykl 30 s” w spoczynku | Wysyła zapisany komplet od razu i powtarza go co 30 s. |
 | Pięć szybkich kliknięć w 5 s w spoczynku lub podczas pracy cyklicznej | Zmienia wyłącznie sygnalizację LED. |
 
 **Parowanie czterech kół.** Przytrzymaj NEXT przez 5 s, aby rozpocząć od lewego przodu. Kolejne trzy kliknięcia wybierają prawy przód, prawy tył i lewy tył. Po sprawdzeniu odbioru ostatniego koła kliknij jeszcze raz, aby włączyć cykl.
 
 **Limit 60 s dotyczy całego parowania ręcznego** od pierwszej wysyłki. Zmiana koła nie przedłuża tego czasu. Jeśli zabraknie końcowego kliknięcia, po minucie urządzenie przestaje nadawać. Panel pokazuje czas do zakończenia parowania lub kolejnego kompletu.
 
-Każda seria obejmuje trzy ramki. Zmiana kroku zastępuje poprzednią serię. Wszystkie tryby na B1 nadają po poleceniu operatora, bez zworki. Nie ma wysyłki TPMS przy starcie ani zapisie. Stan pracy nie jest zapisywany po wyłączeniu zasilania. Utrata Wi-Fi nie zatrzymuje wysyłki cyklicznej. Aby ją przerwać na stanowisku, przytrzymaj NEXT przez 1,5 s. Aby zmienić ciśnienia, zatrzymaj test.
+Każda seria obejmuje trzy ramki. Zmiana kroku zastępuje poprzednią serię. Aby zmienić ustawienia, zatrzymaj wysyłkę w WWW. Sam zapis nie uruchamia transmisji. Po wyłączeniu zasilania stan pracy nie jest zapisywany. Przy kolejnym starcie B1 znów uruchomi cykl, także po zatrzymaniu z WWW.
+
+### Identyfikatory czujników
+
+Ten sam obraz można wgrać na wiele płytek. Przy pierwszym starcie z pustą pamięcią B1 losuje zestaw czterech różnych ID i zapisuje go razem z ciśnieniami w NVS. Reset zachowuje numery. Aktualizacja starszej B1 bez kasowania NVS zachowuje również jej dotychczasowe ID wyliczane z MAC.
+
+Rozwiń **Identyfikatory czujników** w WWW. Po zatrzymaniu transmisji można wpisać osobno sześć cyfr szesnastkowych dla każdego koła (000001–FFFFFE) albo wybrać **Wylosuj cztery nowe ID**. Losowanie zmienia tylko podgląd do chwili wybrania **Zapisz ustawienia**. Panel i firmware odrzucają powtórzenia w obrębie zestawu. Po zmianie ID ponownie sparuj czujniki z odbiornikiem testowym.
+
+Płytki nie wymieniają między sobą list ID. Porównaj zestawy w panelach, jeśli potrzebujesz pewności, że żaden numer się nie powtarza. Wszystkie korzystają z tego samego kanału. Aby ograniczyć nakładanie się ramek, uruchamiaj cykle na sąsiednich stanowiskach w odstępie kilku sekund. Różne ID nie gwarantują odbioru przy jednoczesnej transmisji.
+
+### Wi-Fi i lekki sen
+
+- B1 udostępnia Wi-Fi przez 2 minuty od startu. Połączony klient utrzymuje Wi-Fi i ESP32 w stanie aktywnym bez limitu czasu, nawet po zamknięciu strony. Po rozłączeniu ostatniego klienta zaczyna się nowe odliczanie 2 minut.
+- Po upływie tego czasu B1 wyłącza serwer i Wi-Fi. Cykl 30 s trwa dalej, jeśli był włączony. Aby przywrócić WWW, wyłącz i włącz zasilanie. Jeśli potrzebujesz zatrzymać urządzenie bez WWW, odłącz zasilanie.
+- Po wyłączeniu Wi-Fi ESP32 może przechodzić w lekki sen między seriami oraz w spoczynku. Timer budzi procesor przed kolejną wysyłką lub błyskiem LED. NEXT wybudza go niezależnie od timera i zachowuje swoją funkcję. Nie włącza Wi-Fi. Podczas parowania, obsługi przycisku, potwierdzania zmiany LED i przy błędzie radia ESP32 pozostaje aktywny.
+- Przed snem procesora firmware usypia też CC1101. Na płytce trzeba jeszcze sprawdzić pobór prądu, wybudzanie przyciskiem, rytm LED i odbiór pierwszej ramki po każdym wybudzeniu.
 
 ### Dioda LED
 
 W panelu WWW wybierz ustawienie w sekcji **Dioda LED**. Zmiana działa od razu, również podczas testu. ESP32 zapisuje ją osobno w pamięci NVS. W demonstracji wybór zapisuje przeglądarka.
 
-- **Normalnie** to ustawienie fabryczne. Dioda pokazuje gotowość, kroki i błędy.
+- **Normalnie** to ustawienie fabryczne. W spoczynku i cyklu dioda błyska przez 60 ms co 2,4 s, a początek kompletu rozpoczyna rytm od nowa. Przy parowaniu pokazuje od jednego do czterech błysków według numeru koła. Przy błędzie CC1101 świeci stale.
 - **Tylko start** pozwala na sygnalizację przez pierwsze 30 sekund od włączenia zasilania. Późniejsze otwarcie panelu lub rozpoczęcie testu nie wznawia odliczania.
 - **Wyłączona** wygasza diodę także podczas parowania i przy błędzie radia. Stan testu nadal widać w panelu.
 
@@ -48,7 +64,7 @@ Podczas parowania krótkie kliknięcia obsługują wyłącznie kolejne kroki. Zm
 
 ### Profil stanowiskowy
 
-Moduł wykorzystuje [generator ramek](../src/tpms_frame.cpp), [profil](../src/settings.cpp) i [sterownik prototypu](../src/radio.cpp). Cztery stałe dla danej płytki identyfikatory testowe wynikają z MAC. Dane są syntetyczne. Temperatura 23°C, skala ciśnienia z prototypu 2,73 kPa na jednostkę, nominalna nastawa mocy −10 dBm. Rozdzielczość edycji 1 kPa nie oznacza takiej dokładności w odbiorniku.
+Moduł wykorzystuje [generator ramek](../src/tpms_frame.cpp), [profil](../src/settings.cpp) i [sterownik prototypu](../src/radio.cpp). Dane są syntetyczne. Temperatura 23°C, skala ciśnienia z prototypu 2,73 kPa na jednostkę, nominalna nastawa mocy −10 dBm. Rozdzielczość edycji 1 kPa nie oznacza takiej dokładności w odbiorniku.
 
 Stosuj tylko z własnym izolowanym stanowiskiem i podłączoną anteną lub właściwym torem pomiarowym. B1 nie uruchamia trybu uczenia w ECU, nie ma aktywatora LF ani potwierdzenia zwrotnego. Parowanie to sekwencja bodźców dla stanowiska, a zakończenie testu informuje o przejściu kolejnych kroków. Sprawdź odbiór niezależnie. Projekt nie zastępuje czujników w pojeździe. Zobacz [ograniczenia profilu](../docs/PROTOCOL.md) i [zasady prób](../docs/SAFETY.md).
 
@@ -67,13 +83,22 @@ Pola J3 po prawej mają ten sam footprint, kolejność i odsunięcie jak w A4. R
 | 5 | RX / GPIO20 | TX |
 
 1. Ustaw klips na niepodłączonej płytce. Sprawdź masę i kolejność. Przy klipsie czteropolowym użyj 2–5 i osobnej masy do minusa stanowiska. Podłącz ograniczone prądowo zasilanie USB. Sprawdź 3,3 V.
-2. Przytrzymaj B przy GND, chwilowo połącz EN z GND, zwolnij EN, następnie B. Wgraj przez UART0. [Obraz fabryczny B1](Studio_B1.factory.bin) zawiera bootloader, partycje, dane startowe i aplikację do zapisu od 0x0. Zapis kasuje wcześniejsze ustawienia w tym obszarze, w tym hasło Wi-Fi. Polecenia dla esptool 5 z przykładowym portem podano niżej.
+2. Przytrzymaj B przy GND, chwilowo połącz EN z GND, zwolnij EN, następnie B. Wgraj przez UART0. [Obraz fabryczny B1](Studio_B1.factory.bin) zawiera bootloader, partycje, dane startowe i aplikację do zapisu od 0x0. Zapis kasuje wcześniejsze ustawienia w tym obszarze, w tym hasło Wi-Fi, ID i ciśnienia. Polecenia dla esptool 5 z przykładowym portem podano niżej.
 3. Zwolnij B, zresetuj przez EN. W terminalu 115200 8N1 wyślij znak `?`. Odczytaj i zachowaj SSID i indywidualne losowe hasło 16 znaków. Odłącz zasilanie przed zdjęciem klipsa.
 4. Połącz się z siecią `Studio-XXXXXX` (WPA2, jeden klient) i otwórz [panel ESP32](http://192.168.4.1/). Strona jest lokalna, HTTP. Hasło można ponownie odczytać z UART. Połączenie internetowe jest zbędne.
 
 ```sh
 sha256sum -c Studio_B1.sha256
 esptool --chip esp32c3 --port /dev/ttyUSB0 --before no-reset --after no-reset write-flash 0x0 Studio_B1.factory.bin
+```
+
+### Aktualizacja B1 z zachowaniem ustawień
+
+Dla działającej B1 z tym samym układem partycji i aktywną aplikacją w app0 użyj [samej aplikacji](Studio_B1.app.bin) pod adresem `0x10000`. Nie kasuj pamięci flash. W ten sposób pozostawisz NVS, w tym hasło Wi-Fi, ciśnienia i ID. Pełny obraz fabryczny pod adresem `0x0` służy do czystej instalacji.
+
+```sh
+sha256sum -c Studio_B1.sha256
+esptool --chip esp32c3 --port /dev/ttyUSB0 --before no-reset --after no-reset write-flash 0x10000 Studio_B1.app.bin
 ```
 
 ## Wycena pięciu sztuk

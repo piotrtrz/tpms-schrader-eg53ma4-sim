@@ -9,4 +9,5 @@ build=.pio/build/bench
   0x0 "$build/bootloader.bin" 0x8000 "$build/partitions.bin" \
   0xe000 "$packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin" \
   0x10000 "$build/firmware.bin"
-sha256sum Studio_B1.factory.bin > Studio_B1.sha256
+cp "$build/firmware.bin" Studio_B1.app.bin
+sha256sum Studio_B1.factory.bin Studio_B1.app.bin > Studio_B1.sha256

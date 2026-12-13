@@ -1,8 +1,65 @@
 #include "../src/output.h"
 #include <cassert>
 #include <cstring>
+#include <initializer_list>
+
+static void powerTests() {
+  WifiWindow wifi;
+  assert(!wifi.expired(119999,false));
+  assert(wifi.expired(120000,false));
+  assert(!wifi.expired(120000,true));
+  assert(!wifi.expired(3600000,true));
+  assert(!wifi.expired(3600001,false));
+  assert(!wifi.expired(3720000,false));
+  assert(wifi.expired(3720001,false));
+  assert(!wifi.expired(3720002,true));
+  assert(!wifi.expired(UINT32_MAX-99,false));
+  assert(!wifi.expired(119899,false));
+  assert(wifi.expired(119900,false));
+
+  Studio s;
+  Controls keys{{1}};
+  Indicator led;
+  auto budget=[&](uint32_t t, bool online=false, bool sending=false) {
+    led.level(s,t);
+    return sleepBudget(s,keys,led,online,sending,t,30000);
+  };
+  s.periodic(120000,true);
+  assert(!budget(120200));
+  s.periodic(120000,false);
+  assert(!budget(120059));
+  assert(budget(120060)==2340);
+  assert(!budget(122400));
+  assert(!budget(120700,true) && !budget(120700,false,true));
+  assert(budget(149900)==100 && !budget(150000));
+  led.setting=Indicator::Startup;
+  assert(budget(120700)==29300);
+  led.setting=Indicator::Off;
+  led.confirm(120700);
+  assert(!budget(120800));
+  assert(budget(123000)==27000);
+  keys.update(s,false,123000);
+  keys.update(s,true,124000);
+  assert(!budget(124000));
+  keys.update(s,true,124035);
+  assert(!budget(124035));
+  keys.update(s,false,124100);
+  assert(!budget(124100));
+  keys.update(s,false,124135);
+  assert(budget(124135)==25865);
+  s.periodic(UINT32_MAX-99,false);
+  assert(budget(100)==29800);
+  s.stop();
+  assert(budget(100)==30000);
+  assert(s.start(Mode::Learn,100) && !budget(200));
+  s.stop();
+  assert(s.start(Mode::Sweep,100) && !budget(200));
+  s.stop(Mode::Fault);
+  assert(!budget(200));
+}
 
 int main() {
+  powerTests();
   settings_t profile;
   settings_defaults(&profile);
   settings_generate_ids(&profile, 1);
@@ -13,7 +70,7 @@ int main() {
     uint8_t expected[TPMS_TX_BYTES];
     const unsigned i=s.mode==Mode::Periodic ? (sends/3)%WHEEL_COUNT : s.step-1;
     assert(i<WHEEL_COUNT);
-    assert(tpms_build_frame(expected, profile.wheels[i].id, (220+i)*10, 23, profile.flags));
+    assert(tpms_build_frame(expected, s.config.ids[i], (220+i)*10, 23, profile.flags));
     assert(!memcmp(frame,expected,sizeof(expected)));
     ++sends;
     return true;
@@ -25,11 +82,33 @@ int main() {
   static_assert(WHEEL_COUNT == 4);
   // A legacy NVS blob with a one-wheel selection still has four pressures.
   const uint16_t legacy[]={1,220,221,222,223};
-  static_assert(sizeof(legacy)==sizeof(s.config));
-  std::memcpy(static_cast<void*>(&s.config),legacy,sizeof(legacy));
+  LegacyConfig old;
+  static_assert(sizeof(legacy)==sizeof(old));
+  std::memcpy(static_cast<void*>(&old),legacy,sizeof(legacy));
+  s.config.initialize(old,1);
+  assert(parseId("aB00f3",6)==0xAB00F3 && parseId("000001",6)==1);
+  assert(!parseId("fffffg",6) && !parseId("12345",5) && !parseId(" 12345",6));
+  Config other;
+  other.initialize(old,2);
+  assert(other.valid() && other.ids[0]!=s.config.ids[0]);
+  for (uint32_t bad : {0u,0xffffffu,other.ids[0]}) {
+    other.ids[1]=bad;
+    assert(!other.valid());
+  }
+  for(int i=0;i<4;i++) assert(s.config.ids[i]==profile.wheels[i].id);
+  // A saved override must reach the encoder, even with the default radio profile.
+  s.config.ids[0]=0x123456;
   for (int i=0;i<4;i++) assert(s.config.values[i]==220+i);
   constexpr int n=WHEEL_COUNT;
   assert(s.config.valid());
+  s.periodic(100,true);
+  for(unsigned t=100;t<30100;t+=50) service(t);
+  assert(sends==12 && !out.remaining);
+  service(30100);
+  assert(sends==13);
+  s.stop();
+  service(30150);
+  assert(!out.remaining && sends==13);
   sends=0;
   assert(s.start(Mode::Learn,0));
   for (int i=1;i<=n;++i) {
@@ -125,18 +204,24 @@ int main() {
   assert(s.mode==Mode::Periodic && toggles==3 && sends==12);
   sample(false,63134); assert(sends==12);
   sample(false,63135); assert(sends==13);
-  edge(true,64000);sample(true,65500);edge(false,70000);
-  assert(!s.running() && toggles==3);
-
-  s.start(Mode::Learn,71000);
-  edge(true,71500);sample(true,73000);edge(false,77000);
-  assert(!s.running() && toggles==3);
-  s.start(Mode::Learn,78000);
-  edge(true,137900);edge(false,138200);
+  edge(true,64000);sample(true,65500);
+  assert(s.mode==Mode::Periodic);
+  sample(true,69000);edge(false,70000);
+  assert(s.mode==Mode::Learn && s.step==1 && s.started==69000 && toggles==3);
+  click(71000);
+  edge(true,71500);sample(true,73000);
+  assert(s.mode==Mode::Learn && s.step==2);
+  edge(false,76499);assert(s.step==2);
+  edge(true,77000);sample(true,82000);edge(false,82100);
+  assert(s.step==1 && s.started==82000 && toggles==3);
+  edge(true,141900);edge(false,142200);
   assert(s.mode==Mode::Timeout && toggles==3);
-  assert(s.start(Mode::Sweep,140000));
-  edge(true,145000);sample(true,146000);edge(false,146600);
-  assert(!s.running() && toggles==3);
+  assert(s.start(Mode::Sweep,143000));
+  for(unsigned t=143000;t<=143100;t+=50) sample(false,t);
+  edge(true,148000);sample(true,149000);sample(true,149500);
+  assert(s.mode==Mode::Sweep && s.step==2);
+  sample(true,153000);edge(false,153100);
+  assert(s.mode==Mode::Learn && s.step==1 && s.started==153000 && toggles==3);
 
   Indicator indicator;
   assert(indicator.level(s,s.last));

@@ -70,6 +70,14 @@ label{display:block;font-weight:600;font-size:14px;margin:23px 0 9px}
 input{text-align:center;width:70px;appearance:textfield;border:0;background:none;font-size:19px;font-weight:640;letter-spacing:-.45px}
 input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:none}
 input:invalid,input[aria-invalid=true]{color:#b11e32}
+details{border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:600}
+details p{font-size:13px;margin:8px 0}
+#ids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#ids label{margin:0;font-size:13px}
+#ids input{width:100%;margin-top:4px;padding:8px;border:1px solid #d5deeb;border-radius:10px;font:600 16px monospace;letter-spacing:1px}
+#ids input:disabled{opacity:1;background:#f2f5fa}
+#randomize{margin-top:12px;width:100%;color:var(--blue);background:#edf1f7}
 #message{font-size:13px;margin:16px 0 10px;text-align:center;min-height:20px}
 #message.error{color:#b11e32}
 #save{width:100%;min-height:48px;color:white;background:var(--blue)}
@@ -103,7 +111,7 @@ main{padding-bottom:28px}
  <div class="tag" id="status">Demo lokalne</div>
 </div></header>
 <main>
- <div class="intro"><h1>Symulator ciśnienia</h1><p>Ustaw ciśnienia i wybierz parowanie automatyczne lub krok po kroku.</p></div>
+ <div class="intro"><h1>Symulator ciśnienia</h1><p>Po starcie urządzenie wysyła zapisany zestaw co 30 s. Wi-Fi wyłącza się po 2 min bez połączonego urządzenia.</p></div>
  <div class="grid">
  <section class="scene">
   <span class="micro">Podgląd kół</span>
@@ -135,13 +143,19 @@ main{padding-bottom:28px}
   </div>
   <div class="test">
    <div aria-live="polite"><strong id="stage"></strong></div><p id="hint"></p>
-   <div class="controls"><button id="sweep">▷ Automatyczne parowanie</button><button id="next"></button><button id="stop" hidden>Przerwij</button></div>
+   <div class="controls"><button id="periodic">Włącz cykl 30 s</button><button id="sweep">▷ Automatyczne parowanie</button><button id="next"></button><button id="stop" hidden>Przerwij</button></div>
   </div>
  </section>
  <section>
   <div class="row"><h2>Ustawienia</h2><div class="switch" id="units" role="group" aria-label="Jednostka"><button>bar</button><button>kPa</button></div></div>
   <label id="pressureLabel">Ciśnienie w czterech kołach</label>
   <div id="rows" role="group" aria-labelledby="pressureLabel"></div>
+  <details>
+   <summary>Identyfikatory czujników</summary>
+   <p>Wpisz po 6 znaków (0–9, A–F) lub wylosuj zestaw. Po zmianie ID ponownie sparuj czujniki.</p>
+   <div id="ids"></div>
+   <button id="randomize">Wylosuj cztery nowe ID</button>
+  </details>
   <p id="message" aria-live="polite"></p>
   <button id="save">Zapisz ustawienia</button>
  </section>
@@ -161,26 +175,41 @@ const sweepSeconds = 6;
 const $ = id => document.getElementById(id);
 const names = ['Lewy przód','Prawy przód','Prawy tył','Lewy tył'];
 const key = 'tpms-studio-1';
-let state = {values:[260,260,260,260], step:0, rev:0, mode:"idle",led:0};
+function randomIds(exclude=[]){
+  const ids=[];
+  while(ids.length<names.length){
+    const value=crypto.getRandomValues(new Uint32Array(1))[0]&0xffffff;
+    const id=value.toString(16).padStart(6,'0').toUpperCase();
+    if(value && value!==0xffffff && !ids.includes(id) && !exclude.includes(id))ids.push(id);
+  }
+  return ids;
+}
+let state = {ids:device?names.map(()=>''):randomIds(),values:[260,260,260,260], step:0, rev:0, mode:"idle",led:0};
 const ledHints=['Sygnalizuje gotowość, kroki testu i błędy.',
   'Sygnalizacja przez 30 s od włączenia zasilania.',
   'Pozostaje zgaszona również podczas testów i błędów.'];
 const validLed = n => Number.isInteger(n) && n>=0 && n<ledHints.length;
 let draft, kPa=false, busy=false, online=!device, note='', error=false;
 const valid = n => Number.isInteger(n) && n>=0 && n<=500;
-const validConfig = s => s &&
+const validId = id => typeof id==='string' && /^[0-9A-F]{6}$/.test(id) && id!=='000000' && id!=='FFFFFF';
+const validIds = ids => Array.isArray(ids) && ids.length===names.length && ids.every(validId) && new Set(ids).size===names.length;
+const validPressures = s => s &&
   Array.isArray(s.values) && s.values.length===names.length && s.values.every(valid);
+const validConfig = s => validPressures(s) && validIds(s.ids);
 if(!device){
+  state.mode='periodic';state.left=30;
   try{
     const saved=JSON.parse(localStorage.getItem(key));
-    if(validConfig(saved)) state.values=saved.values;
+    if(validPressures(saved)) state.values=saved.values;
+    if(validConfig(saved)) state.ids=saved.ids;
+    else localStorage.setItem(key,JSON.stringify({values:state.values,ids:state.ids}));
     const led=Number(localStorage.getItem(key+'-led'));
     if(validLed(led)) state.led=led;
   }catch{note='Pamięć przeglądarki niedostępna';}
 }
-function reset(){draft={values:[...state.values]};}
+function reset(){draft={values:[...state.values],ids:[...state.ids]};}
 reset();
-const dirty=()=>draft.values.some((v,i)=>v!==state.values[i]);
+const dirty=()=>draft.values.some((v,i)=>v!==state.values[i]||draft.ids[i]!==state.ids[i]);
 const format=v=>kPa ? String(v) : (v/100).toFixed(2).replace('.',',');
 const active=()=>['learn','sweep','periodic'].includes(state.mode);
 const wheels=[];
@@ -210,8 +239,21 @@ for(const [i,name] of names.entries()){
     draft.values[i]=Math.min(500,Math.max(0,(valid(v)?v:state.values[i])+(j?5:-5)));
     changed();
   });
-  wheels.push({marker,row,input});
+  const label=document.createElement('label');
+  label.textContent=name;
+  const id=document.createElement('input');
+  id.id='id'+i;
+  id.autocomplete='off';
+  id.spellcheck=false;
+  id.oninput=()=>{draft.ids[i]=id.value=id.value.toUpperCase();changed();};
+  label.append(id);
+  $('ids').append(label);
+  wheels.push({marker,row,input,id});
 }
+$('randomize').onclick=()=>{
+  draft.ids=randomIds([...state.ids,...draft.ids]);
+  changed();
+};
 function changed(){note='';error=false;render();}
 Array.from($('units').children).forEach((b,i)=>b.onclick=()=>{
   kPa=i===1;
@@ -232,7 +274,11 @@ function render(){
     b.setAttribute('aria-pressed',String(i===Number(kPa)));
     b.disabled=bad;
   });
-  wheels.forEach(({marker,row,input},i)=>{
+  $('randomize').disabled=lock;
+  wheels.forEach(({marker,row,input,id},i)=>{
+    id.disabled=lock;
+    if(id.value!==draft.ids[i]) id.value=draft.ids[i];
+    id.setAttribute('aria-invalid',String(online && (!validId(id.value)||draft.ids.filter(v=>v===id.value).length>1)));
     const v=draft.values[i], selected=running&&state.step===i+1;
     marker.disabled=lock;
     marker.classList.toggle('active',selected);
@@ -263,16 +309,16 @@ function render(){
   $('next').classList.toggle('secondary',!running);
   $('next').hidden=sweep||periodic;
   $('stop').textContent=periodic?'Zatrzymaj wysyłkę':'Przerwij';
-  $('sweep').hidden=running;
-  $('sweep').disabled=$('next').disabled=dirty()||busy||!online;
+  $('periodic').hidden=$('sweep').hidden=running;
+  $('periodic').disabled=$('sweep').disabled=$('next').disabled=dirty()||busy||!online;
   $('stop').hidden=!running;$('stop').disabled=busy||!online;
   $('save').disabled=lock||!dirty()||bad;
   $('save').textContent=dirty()?'Zapisz ustawienia':'✓  Ustawienia zapisane';
   $('message').classList.toggle('error',error||bad||!online);
-  $('message').textContent=!online?'Łączenie z płytką…':bad?(kPa?'Wpisz liczbę całkowitą od 0 do 500 kPa.':'Wpisz 0–5 bar z dokładnością do 0,01 bar.'):
+  $('message').textContent=!online?'Brak połączenia. Jeśli Wi-Fi zgasło, włącz zasilanie ponownie.':!validIds(draft.ids)?'Wpisz cztery różne ID od 000001 do FFFFFE.':bad?(kPa?'Wpisz liczbę całkowitą od 0 do 500 kPa.':'Wpisz 0–5 bar z dokładnością do 0,01 bar.'):
     note||(running?'Edycja po zakończeniu testu':dirty()?'Niezapisane zmiany':kPa?'Zakres 0–500 kPa · krok przycisku 5 kPa':'Zakres 0–5 bar · krok przycisku 0,05 bar');
 }
-let started, last, polling;
+let started, last=performance.now(), polling;
 function demoStep(now){
   last=now;
   if(++state.step>names.length){
@@ -307,7 +353,10 @@ async function request(action,led){
   try{
     if(device){
       const params=new URLSearchParams({action,rev:state.rev});
-      draft.values.forEach((v,i)=>params.set('p'+i,v));
+      if(action==='save'){
+        draft.values.forEach((v,i)=>params.set('p'+i,v));
+        draft.ids.forEach((v,i)=>params.set('id'+i,v));
+      }
       if(action==='led')params.set('led',led);
       const controller=new AbortController();
       if(poll)polling=controller;
@@ -342,6 +391,8 @@ async function request(action,led){
       try{localStorage.setItem(key,JSON.stringify(draft));}
       catch{note='Zapis tylko do zamknięcia strony';error=true;}
       state={...state,...draft,step:0,mode:"idle"};reset();
+    }else if(action==='periodic'){
+      state.step=0;state.mode='periodic';state.left=30;last=performance.now();
     }else if(action==='stop'){
       state.step=0;state.mode='idle';
     }else{
@@ -354,7 +405,7 @@ async function request(action,led){
   }catch{if(!poll||!busy)online=false;}
   finally{if(poll)polling=null;else busy=false;render();}
 }
-for(const id of ['next','stop','save','sweep'])$(id).onclick=()=>request(id);
+for(const id of ['next','stop','save','sweep','periodic'])$(id).onclick=()=>request(id);
 Array.from($('led').children).forEach((b,i)=>b.onclick=()=>{
   if(i!==state.led)request('led',i);
 });

@@ -3,6 +3,8 @@
 #include <WiFi.h>
 #include <WebServer.h>
 #include <esp_random.h>
+#include <esp_sleep.h>
+#include <driver/gpio.h>
 #include "output.h"
 #include "../../src/config.h"
 #include "../../src/radio.h"
@@ -13,12 +15,15 @@ constexpr int led = PIN_LED;
 Controls keys{{PIN_BUTTON}};
 settings_t profile;
 Output output;
-bool ready = false;
+bool ready = false, radioAwake = false;
+bool wifiActive = true, wakeConfigured = false;
+WifiWindow wifiWindow;
 
 bool transmit(const uint8_t *frame) {
   if (!ready) ready = radio_init(&profile);
   if (!ready) return false;
   ready = radio_send_frame(frame, TPMS_TX_BYTES);
+  radioAwake = ready;
   return ready;
 }
 Preferences store;
@@ -40,10 +45,12 @@ void sendState(int status = 200) {
   const auto &c = studio.config;
   static const char *names[] = {"idle", "learn", "sweep", "done", "timeout", "fault", "periodic"};
   const auto left = studio.secondsLeft(millis(), profile.normal_interval_s * 1000u);
-  char json[192];
+  char json[256];
   snprintf(json, sizeof(json),
-           "{\"count\":%u,\"values\":[%u,%u,%u,%u],\"step\":%u,\"rev\":%lu,\"mode\":\"%s\",\"led\":%u,\"left\":%lu}",
+           "{\"count\":%u,\"values\":[%u,%u,%u,%u],\"ids\":[\"%06lX\",\"%06lX\",\"%06lX\",\"%06lX\"],\"step\":%u,\"rev\":%lu,\"mode\":\"%s\",\"led\":%u,\"left\":%lu}",
            static_cast<unsigned>(WHEEL_COUNT), c.values[0], c.values[1], c.values[2], c.values[3],
+           static_cast<unsigned long>(c.ids[0]), static_cast<unsigned long>(c.ids[1]),
+           static_cast<unsigned long>(c.ids[2]), static_cast<unsigned long>(c.ids[3]),
            studio.step, static_cast<unsigned long>(studio.revision),
            names[static_cast<unsigned>(studio.mode)], static_cast<unsigned>(indicator.setting),
            static_cast<unsigned long>(left));
@@ -72,6 +79,7 @@ void change() {
   }
   if (action == "stop") {
     studio.stop();
+    keys.armed = false;
     return sendState();
   }
   const uint32_t now = millis();
@@ -79,12 +87,19 @@ void change() {
   if (server.arg("rev") != String(studio.revision)) return sendState(409);
   if (action == "learn" || action == "sweep") {
     if (!studio.start(action == "learn" ? Mode::Learn : Mode::Sweep, now)) return sendState(409);
+  } else if (action == "periodic") {
+    if (studio.running()) return sendState(409);
+    studio.periodic(now, true);
   } else if (action == "next") {
     if (!studio.next(now)) return sendState(409);
   } else if (action == "save") {
     if (studio.running()) return sendState(409);
     Config draft;
-    for (int i = 0; i < WHEEL_COUNT; ++i) draft.values[i] = number(String("p") + i);
+    for (int i = 0; i < WHEEL_COUNT; ++i) {
+      draft.values[i] = number(String("p") + i);
+      const String id = server.arg(String("id") + i);
+      draft.ids[i] = parseId(id.c_str(), id.length());
+    }
     if (!draft.valid()) return server.send(400);
     if (store.putBytes("config", &draft, sizeof(draft)) != sizeof(draft))
       return server.send(500);
@@ -96,6 +111,22 @@ void change() {
   sendState();
 }
 
+bool loadConfig(bool existingBoard) {
+  auto &config = studio.config;
+  const size_t size = store.getBytesLength("config");
+  if (size == sizeof(config))
+    return store.getBytes("config", &config, size) == size && config.valid();
+
+  LegacyConfig legacy;
+  if (size != 0 && (size != sizeof(legacy) ||
+                    store.getBytes("config", &legacy, size) != size)) return false;
+  // Older boards generated IDs from the MAC even before saving any pressures.
+  const uint32_t seed = existingBoard || size ? static_cast<uint32_t>(ESP.getEfuseMac() >> 16)
+                                             : esp_random();
+  config.initialize(legacy, seed);
+  return config.valid() && store.putBytes("config", &config, sizeof(config)) == sizeof(config);
+}
+
 bool start() {
   if (!store.begin("studio", false)) {
     indicator.setting = Indicator::Startup;
@@ -103,14 +134,11 @@ bool start() {
   }
   const uint8_t savedLed = store.getUChar("led", Indicator::Normal);
   if (savedLed <= Indicator::Off) indicator.setting = static_cast<Indicator::Setting>(savedLed);
-  Config saved;
-  if (store.getBytesLength("config") == sizeof(saved) &&
-      store.getBytes("config", &saved, sizeof(saved)) == sizeof(saved) && saved.valid())
-    studio.config = saved;
   if (!WiFi.mode(WIFI_AP)) return false;
   ssid = "Studio-" + WiFi.softAPmacAddress().substring(9);
   ssid.replace(":", "");
   password = store.getString("wifi", "");
+  if (!loadConfig(password.length() == 16)) return false;
   if (password.length() != 16) {
     // With Wi-Fi enabled the hardware RNG has a live entropy source.
     constexpr char alphabet[] = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -121,8 +149,6 @@ bool start() {
   if (!WiFi.softAP(ssid.c_str(), password.c_str(), 1, false, 1)) return false;
   studio.revision = esp_random() & 0x7fffffffu;
   settings_defaults(&profile);
-  // Stable synthetic bench IDs, independent of the original prototype's IDs.
-  settings_generate_ids(&profile, static_cast<uint32_t>(ESP.getEfuseMac() >> 16));
   const char *headers[] = {"X-Studio"};
   server.collectHeaders(headers, 1);
   server.on("/", HTTP_GET, [] {
@@ -133,7 +159,42 @@ bool start() {
   server.on("/api/state", HTTP_GET, [] { sendState(); });
   server.on("/api/state", HTTP_POST, change);
   server.begin();
+  wifiWindow.since = millis();
+  studio.periodic(wifiWindow.since, true);
   return true;
+}
+
+void serviceWifi() {
+  if (!wifiActive) return;
+  server.handleClient();
+  static uint32_t checked = 0;
+  const uint32_t now = millis();
+  if (now - checked < 250) return;
+  checked = now;
+  if (!wifiWindow.expired(now, WiFi.softAPgetStationNum() != 0)) return;
+  server.stop();
+  if (WiFi.mode(WIFI_OFF)) {
+    wifiActive = false;
+    Serial.println("Studio: Wi-Fi off");
+  } else {
+    wifiWindow.since = now;
+    server.begin();
+  }
+}
+
+void rest(uint32_t now) {
+  const uint32_t ms = sleepBudget(studio, keys, indicator, wifiActive, output.remaining != 0,
+                                  now, profile.normal_interval_s * 1000u);
+  if (ms < 10 || !wakeConfigured) return;
+  if (radioAwake) {
+    radio_standby();
+    radioAwake = false;
+  }
+  if (esp_sleep_enable_timer_wakeup(ms * 1000ULL) != ESP_OK) return;
+  const auto pin = static_cast<gpio_num_t>(keys.next.pin);
+  if (gpio_wakeup_enable(pin, GPIO_INTR_LOW_LEVEL) != ESP_OK) return;
+  if (digitalRead(keys.next.pin)) esp_light_sleep_start();
+  gpio_wakeup_disable(pin);
 }
 }  // namespace
 
@@ -144,6 +205,7 @@ void setup() {
   pinMode(led, OUTPUT);
   digitalWrite(led, LOW);
   Serial.begin(115200);
+  wakeConfigured = esp_sleep_enable_gpio_wakeup() == ESP_OK;
   if (!start()) {
     WiFi.mode(WIFI_OFF);
     for (;;) {
@@ -155,7 +217,7 @@ void setup() {
 }
 
 void loop() {
-  server.handleClient();
+  serviceWifi();
   if (Serial.available() && Serial.read() == '?')
     Serial.printf("%s  WPA: %s  http://192.168.4.1/\n", ssid.c_str(), password.c_str());
   const uint32_t now = millis();
@@ -167,6 +229,8 @@ void loop() {
       Serial.println("Studio: LED setting save failed");
   }
   output.service(studio, profile, now, transmit);
-  digitalWrite(led, indicator.level(studio, millis()));
+  const uint32_t after = millis();
+  digitalWrite(led, indicator.level(studio, after));
+  rest(after);
   delay(2);
 }

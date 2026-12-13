@@ -19,8 +19,11 @@ struct Output {
     if (revision != s.revision) {
       revision = s.revision;
       remaining = 0;
-      // The final confirmation schedules the first full set one interval later.
-      if (periodic) return;
+      if (periodic && !s.firstSetDue) return;
+      if (periodic) {
+        s.firstSetDue = false;
+        s.last = now;
+      }
     } else if (remaining) {
       if (now - sentAt < profile.frame_gap_ms) return;
     } else if (periodic) {
@@ -41,7 +44,7 @@ struct Output {
       ++wheel;
     }
     if (newBurst &&
-        !tpms_build_frame(frame, profile.wheels[wheel].id, s.config.values[wheel] * 10u,
+        !tpms_build_frame(frame, s.config.ids[wheel], s.config.values[wheel] * 10u,
                           profile.wheels[wheel].temp_c, profile.flags))
       return s.stop(Mode::Fault);
     if (!send(frame)) return s.stop(Mode::Fault);

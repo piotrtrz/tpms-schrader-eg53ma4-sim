@@ -107,12 +107,19 @@ bool radio_send_burst(const uint8_t *buf, uint8_t len, uint8_t frames,
     return ok;
 }
 
-void radio_sleep(void)
+// Keep SPI initialized across light sleep. The next strobe asserts CS and
+// the driver waits for MISO before transferring the command.
+void radio_standby(void)
 {
     if (radio_ok) {
         ELECHOUSE_cc1101.goSleep();
-        radio_ok = false;
     }
+}
+
+void radio_sleep(void)
+{
+    radio_standby();
+    radio_ok = false;
     SPI.end();
     pinMode(PIN_CC1101_CS, OUTPUT);
     digitalWrite(PIN_CC1101_CS, HIGH);

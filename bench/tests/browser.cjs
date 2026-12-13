@@ -19,6 +19,9 @@ const path = require('node:path');
       ['Lewy przód','Prawy przód','Prawy tył','Lewy tył']);
     assert.equal(await page.$('footer'),null);
   };
+  assert.match(await text('#stage'),/cykliczna/);
+  assert(await page.$eval('#randomize',el=>el.disabled));
+  await click('#stop');
   await checkLabels();
   await page.screenshot({path:'desktop.png',fullPage:true});
   const led = i=>click('#led button:nth-child('+(i+1)+')');
@@ -34,6 +37,19 @@ const path = require('node:path');
   assert(!(await text('body')).includes('Liczba czujników'));
   assert.equal(await page.$$eval('.wheel:not([hidden])',els=>els.length),4);
   assert(await page.$eval('#next',el=>el.disabled));
+  await click('summary');
+  const readIds=()=>page.$$eval('#ids input',els=>els.map(el=>el.value));
+  const before=await readIds();
+  await click('#randomize');
+  const generated=await readIds();
+  assert.equal(new Set(generated).size,4);
+  assert(generated.every(id=>!before.includes(id)&&/^[0-9A-F]{6}$/.test(id)));
+  const setId=value=>page.$eval('#id0',(el,v)=>{el.value=v;el.dispatchEvent(new Event('input'))},value);
+  for(const bad of ['000000','ffffff','ABC','zzzzzz',generated[1]]){
+    await setId(bad);
+    assert(await page.$eval('#save',el=>el.disabled));
+  }
+  await setId(generated[0].toLowerCase());
   await click('#save');
   await page.evaluate(()=>{
     const saved=JSON.parse(localStorage.getItem(key));
@@ -41,6 +57,8 @@ const path = require('node:path');
     localStorage.setItem(key,JSON.stringify({...saved,count:1,values:[265,240,250,280]}));
   });
   await page.reload();
+  assert.deepEqual(await readIds(),generated);
+  await click('#stop');
   assert.deepEqual(await page.$$eval('.readout b',els=>els.map(el=>el.textContent)),['2,65','2,40','2,50','2,80']);
   await selectedLed(1);
   assert.equal(await text('.readout b'),'2,65');
@@ -53,11 +71,16 @@ const path = require('node:path');
   assert(await page.evaluate(()=>last-started>=6000));
   await click('#stop');
   await page.reload();
+  assert.deepEqual(await readIds(),generated);
   await selectedLed(2);
   await page.setViewport({width:390,height:844,isMobile:true,hasTouch:true});
+  await click('#stop');
   await checkLabels();
   assert(await page.$eval('#sweep',el=>el.scrollWidth<=el.clientWidth && el.offsetHeight<=48));
   await page.screenshot({path:'mobile.png',fullPage:true});
+  await click('#periodic');
+  assert.match(await text('#stage'),/cykliczna/);
+  await click('#stop');
   await click('#next');
   await click('#next');
   assert.match(await text('#stage'),/Prawy przód/);
@@ -82,7 +105,7 @@ const path = require('node:path');
   assert.match(await text('#stage'),/Minął czas/);
   await page.$eval('#p0',el=>{el.value='5.01';el.dispatchEvent(new Event('input'))});
   assert(await page.$eval('#save',el=>el.disabled));
-  await page.setViewport({width:320,height:680});
+  await page.setViewport({width:320,height:680,isMobile:true,hasTouch:true});
   assert(await page.evaluate(()=>document.body.scrollWidth<=innerWidth));
   await page.$eval('#p0',el=>{el.value='2,43';el.dispatchEvent(new Event('input'))});
   assert.equal(await text('.readout b'),'2,43');
@@ -90,7 +113,7 @@ const path = require('node:path');
   // Exercise the on-device adapter without networking or a real radio.
   const html=require('node:fs').readFileSync('web/index.html','utf8')
     .replace('const device = false;', 'const device = true;');
-  const state={count:4,values:[240,250,260,270],rev:42,mode:'idle',step:0,led:0};
+  const state={count:4,ids:['000123','ABCD12','000987','456789'],values:[240,250,260,270],rev:42,mode:'idle',step:0,led:0};
   const calls=[];
   await page.setRequestInterception(true);
   page.on('request',req=>{
@@ -107,7 +130,11 @@ const path = require('node:path');
       else if(p.get('rev')!==String(state.rev))status=409;
       else{
         ++state.rev;
-        if(p.get('action')==='save')state.values[0]=Number(p.get('p0'));
+        if(p.get('action')==='save'){
+          state.values[0]=Number(p.get('p0'));
+          state.ids=state.ids.map((_,i)=>p.get('id'+i));
+        }
+        if(p.get('action')==='periodic'){state.mode='periodic';state.left=30;}
         if(p.get('action')==='learn'){state.mode='learn';state.step=1;state.left=60;}
         if(p.get('action')==='next'&&state.step===state.count){
           state.mode='periodic';state.step=0;state.left=30;
@@ -122,6 +149,9 @@ const path = require('node:path');
   await checkLabels();
   assert.equal(await text('.readout b'),'2,40');
   await click('.wheel button:last-child');
+  await click('summary');
+  assert.deepEqual(await readIds(),state.ids);
+  await setId('00abcd');
   state.led=2;
   await selectedLed(2);
   await led(1);
@@ -131,6 +161,7 @@ const path = require('node:path');
   await click('#save');
   await page.waitForFunction(()=>!document.querySelector('#next').disabled);
   assert.equal(state.values[0],245);
+  assert.equal(state.ids[0],'00ABCD');
   await click('#next');
   await page.waitForFunction(()=>!document.querySelector('#stop').hidden);
   assert.match(await text('#stage'),/Lewy przód/);
@@ -150,7 +181,9 @@ const path = require('node:path');
   assert.match(await text('#hint'),/30 s/);
   await click('#stop');
   await page.waitForFunction(()=>document.querySelector('#stop').hidden);
-  assert.deepEqual(calls,['led','save','learn','led','next','stop']);
+  await click('#periodic');
+  await page.waitForFunction(()=>document.querySelector('#stage').textContent.includes('cykliczna'));
+  assert.deepEqual(calls,['led','save','learn','led','next','stop','periodic']);
   assert.deepEqual(errors,[]);
   console.log('PASS');
  }finally{await browser.close();}

@@ -3,3 +3,4 @@ mobile.png
 *.kicad_prl
 *-backups/
 !Studio_B1.factory.bin
+!Studio_B1.app.bin
