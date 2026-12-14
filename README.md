@@ -185,6 +185,7 @@ addresses are described in
 does not include a CC1101 test result or a car test.
 
 The ESP32-S2 image above is for development only. For ESP32-C3 Studio B1/B2,
-see [Studio DEV](bench/README.md). Production builds, signing and updates
-are maintained in [secure-device-factory](https://github.com/piotrtrz/secure-device-factory)
-under the `tpsim` profile.
+see [Studio DEV](bench/README.md). The [`tpsim` production profile](production/)
+belongs to this repository. Pass the repository root to
+[secure-device-factory](https://github.com/piotrtrz/secure-device-factory)
+for production builds, signing and updates.

@@ -1,0 +1,10 @@
+{
+  "id": "tpsim",
+  "serial_prefix": "TPSIM",
+  "password": {
+    "namespace": "studio",
+    "key": "wifi",
+    "label": "Wi-Fi",
+    "length": 16
+  }
+}

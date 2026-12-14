@@ -1,7 +1,13 @@
 # TPMS Studio B1
 
-**Studio B1/B2** korzysta z profilu `tpsim` w [secure-device-factory](https://github.com/piotrtrz/secure-device-factory)
-do kompilacji PROD, podpisywania i przygotowywania aktualizacji.
+**Studio B1/B2** ma lokalny [profil PROD `tpsim`](../production/). W instrukcji
+[secure-device-factory](https://github.com/piotrtrz/secure-device-factory)
+ustaw `DEVICE="$HOME/src/tpms-schrader-eg53ma4-sim"`. Do kompilacji potrzebna
+jest biblioteka SmartRC z kompilacji DEV (`pio run -d bench -e bench` z katalogu
+głównego repozytorium) lub jej katalog wskazany przez `CC1101_DIR`
+(ścieżka bezwzględna, commit `de6757ef633b3e626dae5c7835cdb66ab53f9a1d`).
+Etykieta PROD zawiera numer `TPSIM-` z 12 cyframi szesnastkowymi MAC i prywatne
+hasło Wi-Fi. Urządzenie nie podaje tego hasła przez UART.
 
 Obrazy `Studio_B1.*.bin` przechowywane w Git to archiwalne DEV sprzed zmian
 w obsłudze UART i numeru seryjnego. Aby użyć bieżącego DEV, najpierw uruchom
