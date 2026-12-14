@@ -6,6 +6,7 @@ Symulator czterech czujników Schrader EG53MA4 na ESP32-C3. **Po włączeniu od 
 
 | Zadanie | Pliki |
 |---|---|
+| Dobór samochodu do prób | [Modele, roczniki, silniki i numery czujników TPMS](Dokumentacja/Kandydaci.md) |
 | Zamówienie w JLCPCB | [Gerbery i wiercenia](JLCPCB/FAB_B3_DFM.zip) · [BOM](JLCPCB/BOM_B3.csv) · [CPL](JLCPCB/CPL_B3.csv) |
 | Druk jednej obudowy | [Korpus](Obudowa/B3.stl) + [pokrywa](Obudowa/B3_Lid.stl) + jedna podkładka [RED](Obudowa/RED_spacer.stl) lub [BLUE](Obudowa/BLUE_spacer.stl) |
 | Montaż | [Instrukcja i ustawienia zamówienia](Dokumentacja/ORDER.md) · [Lista modułów](Dokumentacja/Zakupy/THT_B3.csv) · [Wycena 5 szt.](Dokumentacja/Zakupy/Estimate_5.csv) |
