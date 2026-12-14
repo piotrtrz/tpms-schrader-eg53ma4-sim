@@ -11,3 +11,9 @@ artifacts/
 *.key
 __pycache__/
 *.pyc
+*.kicad_prl
+*-backups/
+.fuse_hidden*
+~*.lck
+/Software/desktop.png
+/Software/mobile.png

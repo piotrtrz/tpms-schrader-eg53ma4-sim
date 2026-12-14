@@ -17,8 +17,9 @@ jobs:
           apt-get install -y --no-install-recommends build-essential cmake git libusb-1.0-0-dev librtlsdr-dev pkg-config ca-certificates nodejs
       - uses: actions/checkout@v4
       - name: Install pinned Python tools
-        run: pip install --no-cache-dir --disable-pip-version-check -r tools/requirements.txt
+        run: pip install --no-cache-dir --disable-pip-version-check -r Software/tools/requirements.txt
       - name: All tests without hardware
+        working-directory: Software
         run: bash ./tools/check_all
       - name: Upload validation reports
         # The official upload-artifact@v4+ refuses to run outside github.com
@@ -30,4 +31,4 @@ jobs:
         uses: https://github.com/ChristopherHX/gitea-upload-artifact@81f940d004763f986ba3582c007fd842dd5cb0d7
         with:
           name: validation-reports
-          path: artifacts/validation/
+          path: Software/artifacts/validation/
