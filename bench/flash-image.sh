@@ -4,7 +4,9 @@ set -eu
 cd "$(dirname "$0")"
 pio run -e bench
 packages="${PLATFORMIO_PACKAGES_DIR:-${PLATFORMIO_CORE_DIR:-$HOME/.platformio}/packages}"
-build=.pio/build/bench
+build="$PWD/.pio/build/bench"
+mkdir -p ../artifacts/studio-dev
+cd ../artifacts/studio-dev
 "$packages/tool-esptool/esptool" --chip esp32c3 merge-bin -o Studio_B1.factory.bin \
   0x0 "$build/bootloader.bin" 0x8000 "$build/partitions.bin" \
   0xe000 "$packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin" \

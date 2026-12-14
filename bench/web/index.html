@@ -111,7 +111,7 @@ main{padding-bottom:28px}
  <div class="tag" id="status">Demo lokalne</div>
 </div></header>
 <main>
- <div class="intro"><h1>Symulator ciśnienia</h1><p>Po starcie urządzenie wysyła zapisany zestaw co 30 s. Wi-Fi wyłącza się po 2 min bez połączonego urządzenia.</p></div>
+ <div class="intro"><h1>Symulator ciśnienia</h1><span class="micro" id="serial" hidden></span><p>Po starcie urządzenie wysyła zapisany zestaw co 30 s. Wi-Fi wyłącza się po 2 min bez połączonego urządzenia.</p></div>
  <div class="grid">
  <section class="scene">
   <span class="micro">Podgląd kół</span>
@@ -260,6 +260,8 @@ Array.from($('units').children).forEach((b,i)=>b.onclick=()=>{
   changed();
 });
 function render(){
+  $('serial').hidden=!device || !state.serial;
+  $('serial').textContent=state.serial || '';
   const running=active(), bad=!validConfig(draft), lock=running||busy||!online;
   const unit=kPa?'kPa':'bar';
   $('status').textContent=device?(online?'Wi-Fi · ESP32':'Brak połączenia'):'Demo lokalne';

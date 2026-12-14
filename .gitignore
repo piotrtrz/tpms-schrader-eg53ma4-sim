@@ -6,5 +6,11 @@ artifacts/
 *.o
 *.elf
 *.bin
+*.pem
+*.xts
+*.key
+production/build/
+production/sdkconfig
+production/sdkconfig.old
 __pycache__/
 *.pyc

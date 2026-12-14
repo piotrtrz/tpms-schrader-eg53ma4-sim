@@ -184,5 +184,6 @@ addresses are described in
 [VALIDATION](docs/VALIDATION.md#artifacts-and-flashing). The release candidate
 does not include a CC1101 test result or a car test.
 
-For the DEV/PROD security plan and `TPSIM-<factory MAC>` serial format, see
+The ESP32-S2 image above is for development only. For the ESP32-C3 Studio
+B1/B2 DEV and PROD builds, device labels and signed updates, see
 [SECURITY](docs/SECURITY.md).

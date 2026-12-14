@@ -3,6 +3,10 @@
 #include <WiFi.h>
 #include <WebServer.h>
 #include <esp_random.h>
+#include <esp_mac.h>
+#ifdef STUDIO_PROD
+#include "production.h"
+#endif
 #include <esp_sleep.h>
 #include <driver/gpio.h>
 #include "output.h"
@@ -31,6 +35,7 @@ WebServer server(80);
 Studio studio;
 Indicator indicator;
 String ssid, password;
+char serialNumber[19];
 
 bool setIndicator(Indicator::Setting setting) {
   if (setting == indicator.setting) return true;
@@ -45,9 +50,10 @@ void sendState(int status = 200) {
   const auto &c = studio.config;
   static const char *names[] = {"idle", "learn", "sweep", "done", "timeout", "fault", "periodic"};
   const auto left = studio.secondsLeft(millis(), profile.normal_interval_s * 1000u);
-  char json[256];
+  char json[300];
   snprintf(json, sizeof(json),
-           "{\"count\":%u,\"values\":[%u,%u,%u,%u],\"ids\":[\"%06lX\",\"%06lX\",\"%06lX\",\"%06lX\"],\"step\":%u,\"rev\":%lu,\"mode\":\"%s\",\"led\":%u,\"left\":%lu}",
+           "{\"serial\":\"%s\",\"count\":%u,\"values\":[%u,%u,%u,%u],\"ids\":[\"%06lX\",\"%06lX\",\"%06lX\",\"%06lX\"],\"step\":%u,\"rev\":%lu,\"mode\":\"%s\",\"led\":%u,\"left\":%lu}",
+           serialNumber,
            static_cast<unsigned>(WHEEL_COUNT), c.values[0], c.values[1], c.values[2], c.values[3],
            static_cast<unsigned long>(c.ids[0]), static_cast<unsigned long>(c.ids[1]),
            static_cast<unsigned long>(c.ids[2]), static_cast<unsigned long>(c.ids[3]),
@@ -128,6 +134,15 @@ bool loadConfig(bool existingBoard) {
 }
 
 bool start() {
+  uint8_t mac[6];
+  if (esp_efuse_mac_get_default(mac) != ESP_OK) return false;
+  snprintf(serialNumber, sizeof(serialNumber), "TPSIM-%02X%02X%02X%02X%02X%02X",
+           mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
+#ifdef STUDIO_PROD
+  if (!productionReady(serialNumber)) return false;
+#else
+  Serial.println(serialNumber);
+#endif
   if (!store.begin("studio", false)) {
     indicator.setting = Indicator::Startup;
     return false;
@@ -138,6 +153,10 @@ bool start() {
   ssid = "Studio-" + WiFi.softAPmacAddress().substring(9);
   ssid.replace(":", "");
   password = store.getString("wifi", "");
+#ifdef STUDIO_PROD
+  // The factory supplied the password before the first boot.
+  if (password.length() != 16 || !loadConfig(false)) return false;
+#else
   if (!loadConfig(password.length() == 16)) return false;
   if (password.length() != 16) {
     // With Wi-Fi enabled the hardware RNG has a live entropy source.
@@ -146,6 +165,7 @@ bool start() {
     for (int i = 0; i < 16; ++i) password += alphabet[esp_random() & 31];
     if (store.putString("wifi", password) != 16) return false;
   }
+#endif
   if (!WiFi.softAP(ssid.c_str(), password.c_str(), 1, false, 1)) return false;
   studio.revision = esp_random() & 0x7fffffffu;
   settings_defaults(&profile);
@@ -175,7 +195,9 @@ void serviceWifi() {
   server.stop();
   if (WiFi.mode(WIFI_OFF)) {
     wifiActive = false;
+#ifndef STUDIO_PROD
     Serial.println("Studio: Wi-Fi off");
+#endif
   } else {
     wifiWindow.since = now;
     server.begin();
@@ -204,12 +226,16 @@ void setup() {
   pinMode(keys.next.pin, INPUT_PULLUP);
   pinMode(led, OUTPUT);
   digitalWrite(led, LOW);
+#ifndef STUDIO_PROD
   Serial.begin(115200);
+#endif
   wakeConfigured = esp_sleep_enable_gpio_wakeup() == ESP_OK;
   if (!start()) {
     WiFi.mode(WIFI_OFF);
     for (;;) {
+#ifndef STUDIO_PROD
       Serial.println("Studio: startup failed");
+#endif
       digitalWrite(led, indicator.enabled(millis()));
       delay(1000);
     }
@@ -218,15 +244,19 @@ void setup() {
 
 void loop() {
   serviceWifi();
-  if (Serial.available() && Serial.read() == '?')
+#ifndef STUDIO_PROD
+  if (Serial.available() && Serial.read() == '?' && !digitalRead(keys.next.pin))
     Serial.printf("%s  WPA: %s  http://192.168.4.1/\n", ssid.c_str(), password.c_str());
+#endif
   const uint32_t now = millis();
   studio.tick(now, output.remaining != 0);
   if (keys.update(studio, !digitalRead(keys.next.pin), now)) {
     if (setIndicator(indicator.toggled()))
       indicator.confirm(millis());
+#ifndef STUDIO_PROD
     else
       Serial.println("Studio: LED setting save failed");
+#endif
   }
   output.service(studio, profile, now, transmit);
   const uint32_t after = millis();

@@ -5,11 +5,18 @@ import argparse
 import re
 
 
-def serial_from_mac(mac: str) -> str:
-    digits = re.sub(r"[:-]", "", mac).upper()
-    if not re.fullmatch(r"[0-9A-F]{12}", digits):
+def mac_digits(mac: str) -> str:
+    byte = r"[0-9A-Fa-f]{2}"
+    if not any(re.fullmatch(sep.join([byte] * 6), mac) for sep in ("", ":", "-")):
         raise ValueError("MAC must contain exactly 6 hexadecimal bytes")
-    return f"TPSIM-{digits}"
+    digits = re.sub(r"[:-]", "", mac).upper()
+    if digits == "0" * 12 or int(digits[:2], 16) & 1:
+        raise ValueError("Expected a nonzero unicast MAC")
+    return digits
+
+
+def serial_from_mac(mac: str) -> str:
+    return "TPSIM-" + mac_digits(mac)
 
 
 def main() -> None:

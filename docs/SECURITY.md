@@ -1,86 +1,106 @@
-# DEV and PROD firmware security
+# TPMS Studio B1/B2 i DPF Monitor A5 na ESP32-C3
 
-## Device serial
+ESP-IDF to oprogramowanie na komputerze. Katalog `production/` zawiera wspólną
+konfigurację i kontrolę zabezpieczeń. Wybór `tpsim` kompiluje Studio z panelem
+WWW, a `dpf_a5` kompiluje AUTO ze źródeł drugiego repozytorium. Oba projekty
+mają oddzielne aplikacje i klucze podpisu. Starszy ESP32-S2 z głównego
+`platformio.ini` i `tools/package_release.sh` pozostaje prototypem DEV.
 
-The serial number is `TPSIM-` followed by the 12 uppercase hexadecimal digits
-of the ESP32-S2 factory MAC, without separators. For example,
-`24:6F:28:01:02:03` becomes `TPSIM-246F28010203`. Read the MAC before enabling
-security eFuses and put the serial on the device label and its production
-record:
+## DEV na niezabezpieczonych prototypach
 
-```sh
-python3 tools/tpsim_serial.py 24:6F:28:01:02:03
+- Studio można zbudować przez `sh bench/flash-image.sh`. Wyniki trafiają do
+  `artifacts/studio-dev/`. [Instrukcja UART](../bench/README.md#programowanie-jak-w-dpf-monitor-a4)
+  opisuje dostęp do hasła z przyciskiem NEXT. Panel wyświetla numer płytki.
+- DPF zachowuje tryby AUTO i OFFLINE z diagnostyką UART. Kompilację opisuje
+  `Software/Kompilacja_DPFM.md` w repozytorium DPF Monitor.
+- Numery składają się z prefiksu i 12 znaków hex fabrycznego MAC. Polecenie
+  `python3 tools/tpsim_serial.py 24:6F:28:01:02:03` zwraca `TPSIM-246F28010203`.
+  Numer DPF ma prefiks `DPFM-`. MAC interfejsu punktu dostępowego może się różnić.
+  Numery urządzeń są publiczne i niezależne od identyfikatorów kół.
+
+## PROD na komputerze
+
+Aktywuj [ESP-IDF 5.5.5 dla C3](https://docs.espressif.com/projects/esp-idf/en/v5.5.5/esp32c3/get-started/index.html).
+Użyj Pythona z tego środowiska wraz z esptool 4.14 i esp-idf-nvs-partition-gen.
+[Arduino-ESP32 3.3.12](https://docs.espressif.com/projects/arduino-esp32/en/latest/esp-idf_component.html)
+jest komponentem ESP-IDF. Skrypt domyślnie korzysta z pakietu Arduino w PlatformIO
+oraz biblioteki SmartRC z kompilacji DEV Studio (commit `de6757ef633b3e626dae5c7835cdb66ab53f9a1d`).
+Możesz wskazać katalogi źródeł przez `ARDUINO_CORE` i `CC1101_DIR` (ścieżki bezwzględne).
+Dla DPF ustaw `DPF_ROOT`, gdy repozytorium znajduje się poza `../dpfmonitor`.
+
+W katalogu głównym TPMS wybierz właściwe polecenie.
+
+```bash
+bash production/build.sh tpsim
+bash production/build.sh dpf_a5
 ```
 
-The serial identifies a unit; it is not a cryptographic secret or an
-authorization token.
+W `artifacts/tpsim/` i `artifacts/dpf_a5/` powstają jawne, niepodpisane pliki
+pośrednie. Nie używaj na nich `idf.py flash`. Poniższe czynności pracują tylko
+na plikach. Nie łączą się z płytką ani nie zapisują eFuse.
 
-## DEV
+### Klucze, etykiety i aktualizacje
 
-The existing PlatformIO Arduino build is the development firmware. It keeps
-the USB serial console and diagnostics enabled and is intended for boards
-whose security eFuses have not been programmed:
+Na prywatnym stanowisku wybierz katalog poza Git na szyfrowanym dysku.
+Zachowaj kopię zapasową. Użyj `init` raz dla każdej rodziny. Istniejący katalog
+rodziny chroni klucze przed ponownym utworzeniem.
 
-```sh
-bash tools/check_all
-bash tools/package_release.sh
+```bash
+VAULT="$HOME/esp-keys"
+python tools/production.py init tpsim --vault "$VAULT"
+python tools/production.py init dpf_a5 --vault "$VAULT"
 ```
 
-`artifacts/release/firmware-full.bin` is a plaintext development image. Do not
-flash it to a production-secured board. PlatformIO environment `esp32s2mini`
-does not enable Secure Boot or Flash Encryption.
+Odczytaj fabryczny MAC przed aktywacją zabezpieczeń, np. przez
+`python -m esptool --chip esp32c3 --port /dev/ttyUSB0 read_mac`. Zastąp poniższe
+przykłady adresem właściwej sztuki. Użyj `new` raz dla każdej płytki.
 
-## PROD target
+```bash
+python tools/production.py new tpsim 24:6F:28:01:02:03 --vault "$VAULT"
+python tools/production.py new dpf_a5 24:6F:28:01:02:04 --vault "$VAULT"
+```
 
-PROD requires a separate ESP-IDF build with this firmware integrated as an
-Arduino component. The current PlatformIO Arduino environment does not produce
-a protected image. Do not treat a renamed DEV binary, compiler optimization,
-or the serial number as reverse-engineering protection.
+W katalogu rodziny i numeru seryjnego powstaną podpisane i zweryfikowane
+obrazy, tablica partycji, losowy klucz `flash.xts`, zaszyfrowane ustawienia
+i ich klucze. Plik `label.txt` zawiera numer seryjny, a dla Studio również
+indywidualne hasło Wi-Fi. Przekaż je właścicielowi prywatnie. PROD nie ujawnia
+go przez UART. DPF PROD nie przyjmuje poleceń ani danych CSV.
 
-The production build must use the ESP32-S2 Secure Boot V2 RSA-PSS / RSA-3072
-flow and Flash Encryption in Release mode. Keep the existing 4 MiB flash
-layout only after verifying the larger secure bootloader still fits before
-the partition table. Keep the USB command console and verbose diagnostics out
-of the production application. Retain the CC1101 and TPMS behaviour; only
-remove development access and logging.
+Po przebudowaniu aplikacji przygotuj aktualizację dla istniejącej sztuki.
 
-Suggested production preparation sequence:
+```bash
+python tools/production.py update tpsim 24:6F:28:01:02:03 --vault "$VAULT"
+python tools/production.py update dpf_a5 24:6F:28:01:02:04 --vault "$VAULT"
+```
 
-1. Pin an ESP-IDF release compatible with the project's Arduino-ESP32
-   component version. Integrate `src/` and the pinned SmartRC CC1101 driver as
-   components, then port the existing PlatformIO build flags, board pins, and
-   partition layout. Keep DEV and PROD in separate build directories.
-2. In the PROD `sdkconfig.defaults`, enable hardware Secure Boot V2 with
-   RSA-3072, signed bootloader and app images, Flash Encryption on boot in
-   Release mode, Secure UART Download mode, and JTAG disable. Disable the app
-   and bootloader consoles/log output. Review generated `sdkconfig` and the
-   partition addresses from the actual build; do not copy offsets without
-   checking the larger bootloader.
-3. Before any first boot, inspect and record the chip's eFuse summary and
-   factory MAC, confirm the label is `TPSIM-<12 hex MAC>`, and verify the
-   signed bootloader and app images. Use a sacrificial board to validate
-   first boot, reset, and the intended update/recovery process.
-4. Generate the RSA-3072 signing key once for the product series and keep its
-   private half offline with a tested backup. Generate a separate flash
-   encryption key for every serial number. Never store either key in Git or
-   reuse a unit's flash key on another device.
-5. On the production fixture, provision and verify the signing-key digest and
-   per-unit flash key, program the signed images, and only then allow the
-   first boot that burns security eFuses. Keep a per-serial record of image
-   hashes and provisioning results. Stop on any mismatch.
-6. Release updates must be signed with the product key and encrypted for the
-   target unit and exact flash address, or use a designed and tested OTA
-   updater. The DEV full image and plaintext flashing procedure must never be
-   used for updates to PROD units.
+Do aktualizacji służy wyłącznie `updates/<numer>-<skrót>.xts.bin` w katalogu
+rodziny. Plik zawiera podpisaną aplikację zaszyfrowaną dla danej sztuki
+i adresu `0x20000`. Nie szyfruj go ponownie. Układ ma jedną partycję aplikacji,
+bez OTA i automatycznego powrotu do wcześniejszej wersji.
 
-## Production gate
+## Pierwsze uruchomienie na sprzęcie
 
-This repository currently contains the DEV PlatformIO firmware and the PROD
-security plan above. The PROD ESP-IDF project, signed/encrypted images,
-per-device provisioning fixture, and hardware validation have not been
-created. Do not provision production devices until those items and recovery
-have been tested on dedicated hardware. eFuse provisioning is one-way.
+**Etap niezweryfikowany sprzętowo.** Pierwszy start podpisanego bootloadera
+może nieodwracalnie zaprogramować eFuse. Przed nim sprawdź rewizję C3
+(minimum v0.3), stan eFuse, zgodność MAC z etykietą, kopię kluczy i zasilanie.
+Aby zachować aktualizacje przez UART, klucz XTS-AES-128 z `flash.xts` danej
+sztuki musi trafić do odpowiednio chronionego bloku eFuse przed pierwszym
+startem. Bez niego bootloader może wygenerować inny, niedostępny klucz.
 
-The security design follows Espressif's [ESP32-S2 Secure Boot V2
-guide](https://docs.espressif.com/projects/esp-idf/en/v5.5.5/esp32s2/security/secure-boot-v2.html)
-and [Flash Encryption guide](https://docs.espressif.com/projects/esp-idf/en/v5.5.5/esp32s2/security/flash-encryption.html).
+| Adres | Plik pierwszej instalacji | Zawartość przed pierwszym startem |
+|---|---|---|
+| 0x0 | bootloader.bin | podpisany, jawny |
+| 0x10000 | partitions.bin | tablica partycji |
+| 0x11000 | nvs.bin | zaszyfrowane NVS z numerem urządzenia |
+| 0x1E000 | keys/nvs_keys.bin | prywatne klucze NVS, szyfrowane przez bootloader |
+| 0x20000 | app.bin | podpisana, jawna aplikacja |
+
+Po pierwszym uruchomieniu sprawdź na płytce próbnej podpis, szyfrowanie
+Release, blokady obu interfejsów JTAG, Secure Download, ponowny start
+i aktualizację przez J3. Program sprawdza te ustawienia oraz zgodność
+numeru w NVS z fabrycznym MAC przed uruchomieniem radia lub CAN. Utrata
+NVS wymaga odtworzenia danych sztuki. Aktualizacja DEV nie zachowuje tego układu.
+
+Dokumentacja producenta obejmuje [Secure Boot V2](https://docs.espressif.com/projects/esp-idf/en/v5.5.5/esp32c3/security/secure-boot-v2.html),
+[Flash Encryption](https://docs.espressif.com/projects/esp-idf/en/v5.5.5/esp32c3/security/flash-encryption.html)
+i [NVS Encryption](https://docs.espressif.com/projects/esp-idf/en/v5.5.5/esp32c3/api-reference/storage/nvs_encryption.html).

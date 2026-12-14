@@ -1,5 +1,12 @@
 # TPMS Studio B1
 
+**DEV i PROD dla B1/B2** opisano w [instrukcji zabezpieczeń](../docs/SECURITY.md).
+Obrazy `Studio_B1.*.bin` przechowywane w Git to archiwalne DEV sprzed zmian
+w obsłudze UART i numeru seryjnego. Aby użyć bieżącego DEV, najpierw uruchom
+`sh flash-image.sh` w katalogu bench. Skrypt zapisze obrazy i sumy kontrolne
+w `../artifacts/studio-dev/`. Stamtąd uruchamiaj poniższe polecenia wgrywania.
+Procedura dotyczy tylko niezabezpieczonych prototypów.
+
 > **Nowsza płytka [B2](hardware/B2/README.md)** ma ochronę ESD, nadzór napięcia i zmienione filtrowanie. [Pakiet B2 do zamówienia](hardware/B2/Studio_B2_order.zip). Dla B2 przewidziano ten sam firmware co dla B1. Poniższe pliki PCB i wycena dotyczą B1.
 
 [Panel demonstracyjny](web/index.html) · [Montaż i przymiar klipsa](Montaz_B1.pdf) · [Schemat](hardware/Schematic.pdf) · [KiCad 10](hardware/Studio.kicad_pro) · [Obudowa ze sprężynką](case/Spring.step)
@@ -85,8 +92,8 @@ Pola J3 po prawej mają ten sam footprint, kolejność i odsunięcie jak w A4. R
 | 5 | RX / GPIO20 | TX |
 
 1. Ustaw klips na niepodłączonej płytce. Sprawdź masę i kolejność. Przy klipsie czteropolowym użyj 2–5 i osobnej masy do minusa stanowiska. Podłącz ograniczone prądowo zasilanie USB. Sprawdź 3,3 V.
-2. Przytrzymaj B przy GND, chwilowo połącz EN z GND, zwolnij EN, następnie B. Wgraj przez UART0. [Obraz fabryczny B1](Studio_B1.factory.bin) zawiera bootloader, partycje, dane startowe i aplikację do zapisu od 0x0. Zapis kasuje wcześniejsze ustawienia w tym obszarze, w tym hasło Wi-Fi, ID i ciśnienia. Polecenia dla esptool 5 z przykładowym portem podano niżej.
-3. Zwolnij B, zresetuj przez EN. W terminalu 115200 8N1 wyślij znak `?`. Odczytaj i zachowaj SSID i indywidualne losowe hasło 16 znaków. Odłącz zasilanie przed zdjęciem klipsa.
+2. Przytrzymaj B przy GND, chwilowo połącz EN z GND, zwolnij EN, następnie B. Wgraj przez UART0. Obraz `Studio_B1.factory.bin` zawiera bootloader, partycje, dane startowe i aplikację do zapisu od 0x0. Zapis kasuje wcześniejsze ustawienia w tym obszarze, w tym hasło Wi-Fi, ID i ciśnienia. Polecenia dla esptool 5 z przykładowym portem podano niżej.
+3. Zwolnij B, zresetuj przez EN. W aktualnym DEV przytrzymaj NEXT, wyślij `?` w terminalu 115200 8N1 i od razu zwolnij NEXT. Odczytaj i zachowaj SSID i indywidualne losowe hasło 16 znaków. Archiwalny DEV ujawnia hasło po samym `?`. Odłącz zasilanie przed zdjęciem klipsa.
 4. Połącz się z siecią `Studio-XXXXXX` (WPA2, jeden klient) i otwórz [panel ESP32](http://192.168.4.1/). Strona jest lokalna, HTTP. Hasło można ponownie odczytać z UART. Połączenie internetowe jest zbędne.
 
 ```sh
@@ -96,7 +103,7 @@ esptool --chip esp32c3 --port /dev/ttyUSB0 --before no-reset --after no-reset wr
 
 ### Aktualizacja B1 z zachowaniem ustawień
 
-Dla działającej B1 z tym samym układem partycji i aktywną aplikacją w app0 użyj [samej aplikacji](Studio_B1.app.bin) pod adresem `0x10000`. Nie kasuj pamięci flash. W ten sposób pozostawisz NVS, w tym hasło Wi-Fi, ciśnienia i ID. Pełny obraz fabryczny pod adresem `0x0` służy do czystej instalacji.
+Dla działającej B1 z tym samym układem partycji i aktywną aplikacją w app0 użyj `Studio_B1.app.bin` pod adresem `0x10000`. Nie kasuj pamięci flash. W ten sposób pozostawisz NVS, w tym hasło Wi-Fi, ciśnienia i ID. Pełny obraz fabryczny pod adresem `0x0` służy do czystej instalacji.
 
 ```sh
 sha256sum -c Studio_B1.sha256
