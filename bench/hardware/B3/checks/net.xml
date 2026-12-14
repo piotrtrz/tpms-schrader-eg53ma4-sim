@@ -1,0 +1,1556 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/work/hardware/B3/Studio.kicad_sch</source>
+    <date>2026-12-14T14:00:38</date>
+    <tool>Eeschema 10.0.8</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>TPMS Studio   /   ESP32-C3 + CC1101</title>
+        <company>Prototyp stanowiskowy</company>
+        <rev>B3.3</rev>
+        <date>2026-12-14</date>
+        <source>Studio.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>100n</value>
+      <footprint>Studio:C_0603_1608Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C14663</datasheet>
+      <fields>
+        <field name="MPN">CC0603KRX7R9BB104</field>
+        <field name="LCSC">C14663</field>
+        <field name="Footprint">Studio:C_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C14663</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Studio" part="C1" description=""/>
+      <property name="MPN" value="CC0603KRX7R9BB104"/>
+      <property name="LCSC" value="C14663"/>
+      <property name="Sheetname" value="Studio"/>
+      <property name="Sheetfile" value="Studio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cb39e510-bf56-53dc-b3f6-83d6deff6dd6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2">
+      <value>10u</value>
+      <footprint>Studio:C_0805_2012Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C15850</datasheet>
+      <fields>
+        <field name="MPN">CL21A106KAYNNNE</field>
+        <field name="LCSC">C15850</field>
+        <field name="Footprint">Studio:C_0805_2012Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C15850</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Studio" part="C2" description=""/>
+      <property name="MPN" value="CL21A106KAYNNNE"/>
+      <property name="LCSC" value="C15850"/>
+      <property name="Sheetname" value="Studio"/>
+      <property name="Sheetfile" value="Studio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4e72ce20-4a63-563c-982c-2267e101e6ff</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C3">
+      <value>1u</value>
+      <footprint>Studio:C_0603_1608Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C15849</datasheet>
+      <fields>
+        <field name="MPN">CL10A105KB8NNNC</field>
+        <field name="LCSC">C15849</field>
+        <field name="Footprint">Studio:C_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C15849</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Studio" part="C3" description=""/>
+      <property name="MPN" value="CL10A105KB8NNNC"/>
+      <property name="LCSC" value="C15849"/>
+      <property name="Sheetname" value="Studio"/>
+      <property name="Sheetfile" value="Studio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>60d113b5-de27-5dbc-87c0-d79d0e68f18c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C4">
+      <value>4u7</value>
+      <footprint>Studio:C_0603_1608Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C19666</datasheet>
+      <fields>
+        <field name="MPN">CL10A475KO8NNNC</field>
+        <field name="LCSC">C19666</field>
+        <field name="Footprint">Studio:C_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C19666</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Studio" part="C4" description=""/>
+      <property name="MPN" value="CL10A475KO8NNNC"/>
+      <property name="LCSC" value="C19666"/>
+      <property name="Sheetname" value="Studio"/>
+      <property name="Sheetfile" value="Studio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a7085306-d3a0-5c4d-a361-e590af394262</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C5">
+      <value>10u</value>
+      <footprint>Studio:C_0805_2012Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C15850</datasheet>
+      <fields>
+        <field name="MPN">CL21A106KAYNNNE</field>
+        <field name="LCSC">C15850</field>
+        <field name="Footprint">Studio:C_0805_2012Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C15850</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Studio" part="C5" description=""/>
+      <property name="MPN" value="CL21A106KAYNNNE"/>
+      <property name="LCSC" value="C15850"/>
+      <property name="Sheetname" value="Studio"/>
+      <property name="Sheetfile" value="Studio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f1601542-5b31-5bc8-a504-18dff087d1f5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C6">
+      <value>100n</value>
+      <footprint>Studio:C_0603_1608Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C14663</datasheet>
+      <fields>
+        <field name="MPN">CC0603KRX7R9BB104</field>
+        <field name="LCSC">C14663</field>
+        <field name="Footprint">Studio:C_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C14663</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Studio" part="C6" description=""/>
+      <property name="MPN" value="CC0603KRX7R9BB104"/>
+      <property name="LCSC" value="C14663"/>
+      <property name="Sheetname" value="Studio"/>
+      <property name="Sheetfile" value="Studio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c77c6b50-34dd-5818-83aa-29e2cbc37040</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C7">
+      <value>10u</value>
+      <footprint>Studio:C_0805_2012Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C15850</datasheet>
+      <fields>
+        <field name="MPN">CL21A106KAYNNNE</field>
+        <field name="LCSC">C15850</field>
+        <field name="Footprint">Studio:C_0805_2012Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C15850</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Studio" part="C7" description=""/>
+      <property name="MPN" value="CL21A106KAYNNNE"/>
+      <property name="LCSC" value="C15850"/>
+      <property name="Sheetname" value="Studio"/>
+      <property name="Sheetfile" value="Studio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>912aea26-e824-5492-a42c-de982a7a4d1c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C8">
+      <value>100n</value>
+      <footprint>Studio:C_0603_1608Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C14663</datasheet>
+      <fields>
+        <field name="MPN">CC0603KRX7R9BB104</field>
+        <field name="LCSC">C14663</field>
+        <field name="Footprint">Studio:C_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C14663</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Studio" part="C8" description=""/>
+      <property name="MPN" value="CC0603KRX7R9BB104"/>
+      <property name="LCSC" value="C14663"/>
+      <property name="Sheetname" value="Studio"/>
+      <property name="Sheetfile" value="Studio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>aad1fb2a-df37-5db9-bfae-85a7eb5347ec</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D1">
+      <value>KT-0805Y</value>
+      <footprint>Studio:LED_0805_Y</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C2296</datasheet>
+      <fields>
+        <field name="MPN">KT-0805Y</field>
+        <field name="LCSC">C2296</field>
+        <field name="Footprint">Studio:LED_0805_Y</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C2296</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Studio" part="D1" description=""/>
+      <property name="MPN" value="KT-0805Y"/>
+      <property name="LCSC" value="C2296"/>
+      <property name="Sheetname" value="Studio"/>
+      <property name="Sheetfile" value="Studio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ea5e3ed5-a240-5638-9861-1f1dad7e02a0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D2">
+      <value>TPD1E10B06DPYR</value>
+      <footprint>Studio:X1SON-2_DPY</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C48260</datasheet>
+      <fields>
+        <field name="MPN">TPD1E10B06DPYR</field>
+        <field name="LCSC">C48260</field>
+        <field name="Footprint">Studio:X1SON-2_DPY</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C48260</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Studio" part="D2" description=""/>
+      <property name="MPN" value="TPD1E10B06DPYR"/>
+      <property name="LCSC" value="C48260"/>
+      <property name="Sheetname" value="Studio"/>
+      <property name="Sheetfile" value="Studio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d60e1be3-0891-5813-ab90-41767f5e308a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D3">
+      <value>TPD1E10B06DPYR</value>
+      <footprint>Studio:X1SON-2_DPY</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C48260</datasheet>
+      <fields>
+        <field name="MPN">TPD1E10B06DPYR</field>
+        <field name="LCSC">C48260</field>
+        <field name="Footprint">Studio:X1SON-2_DPY</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C48260</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Studio" part="D3" description=""/>
+      <property name="MPN" value="TPD1E10B06DPYR"/>
+      <property name="LCSC" value="C48260"/>
+      <property name="Sheetname" value="Studio"/>
+      <property name="Sheetfile" value="Studio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>13b75ba1-9afd-54c1-b8f2-01ff9496284b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D4">
+      <value>TPD1E10B06DPYR</value>
+      <footprint>Studio:X1SON-2_DPY</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C48260</datasheet>
+      <fields>
+        <field name="MPN">TPD1E10B06DPYR</field>
+        <field name="LCSC">C48260</field>
+        <field name="Footprint">Studio:X1SON-2_DPY</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C48260</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Studio" part="D4" description=""/>
+      <property name="MPN" value="TPD1E10B06DPYR"/>
+      <property name="LCSC" value="C48260"/>
+      <property name="Sheetname" value="Studio"/>
+      <property name="Sheetfile" value="Studio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>36e7c9df-d62d-5453-89a1-acec86f79fa6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>GT-USB-7010ASV</value>
+      <footprint>Studio:USB_C_Receptacle_G-Switch_GT-USB-7010ASV</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C2988369</datasheet>
+      <fields>
+        <field name="MPN">GT-USB-7010ASV</field>
+        <field name="LCSC">C2988369</field>
+        <field name="Footprint">Studio:USB_C_Receptacle_G-Switch_GT-USB-7010ASV</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C2988369</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Studio" part="J1" description=""/>
+      <property name="MPN" value="GT-USB-7010ASV"/>
+      <property name="LCSC" value="C2988369"/>
+      <property name="Sheetname" value="Studio"/>
+      <property name="Sheetfile" value="Studio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>03217e82-b22f-57c2-a8ba-46c853b58a56</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="A1"/>
+            <pin num="A4"/>
+            <pin num="A5"/>
+            <pin num="A6"/>
+            <pin num="A7"/>
+            <pin num="A8"/>
+            <pin num="A9"/>
+            <pin num="A12"/>
+            <pin num="B1"/>
+            <pin num="B4"/>
+            <pin num="B5"/>
+            <pin num="B6"/>
+            <pin num="B7"/>
+            <pin num="B8"/>
+            <pin num="B9"/>
+            <pin num="B12"/>
+            <pin num="SH"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3">
+      <value>UART POGO</value>
+      <footprint>Studio:PROG_5_POGO</footprint>
+      <fields>
+        <field name="MPN">PCB ONLY</field>
+        <field name="LCSC"/>
+        <field name="Footprint">Studio:PROG_5_POGO</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Studio" part="J3" description=""/>
+      <property name="MPN" value="PCB ONLY"/>
+      <property name="LCSC" value=""/>
+      <property name="Sheetname" value="Studio"/>
+      <property name="Sheetfile" value="Studio.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>81bf76c7-1df4-5d72-9d10-787e2ea00e0a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J4">
+      <value>AS07-M1101S</value>
+      <footprint>Studio:CC1101_RED</footprint>
+      <datasheet>https://lewandowscy.pl/modul-radiowy-rf-cc1101-433mhz-spi-antena-sprezynowa-(ard-cc1101-red).html</datasheet>
+      <fields>
+        <field name="MPN">ARD-CC1101-RED</field>
+        <field name="Footprint">Studio:CC1101_RED</field>
+        <field name="Datasheet">https://lewandowscy.pl/modul-radiowy-rf-cc1101-433mhz-spi-antena-sprezynowa-(ard-cc1101-red).html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Studio" part="J4" description=""/>
+      <property name="MPN" value="ARD-CC1101-RED"/>
+      <property name="Sheetname" value="Studio"/>
+      <property name="Sheetfile" value="Studio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d2328200-64cb-4c94-aad4-7414148382ec</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J5">
+      <value>E07-M1101D</value>
+      <footprint>Studio:CC1101_BLUE</footprint>
+      <datasheet>https://lewandowscy.pl/modul-radiowy-rf-cc1101-433mhz-spi-antena-sprezynowa-(ard-cc1101-blue).html</datasheet>
+      <fields>
+        <field name="MPN">ARD-CC1101-BLUE</field>
+        <field name="Footprint">Studio:CC1101_BLUE</field>
+        <field name="Datasheet">https://lewandowscy.pl/modul-radiowy-rf-cc1101-433mhz-spi-antena-sprezynowa-(ard-cc1101-blue).html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Studio" part="J5" description=""/>
+      <property name="MPN" value="ARD-CC1101-BLUE"/>
+      <property name="Sheetname" value="Studio"/>
+      <property name="Sheetfile" value="Studio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>95ba49a4-c4bc-42ff-9805-c57fd7adab3a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>10k</value>
+      <footprint>Studio:R_0603_1608Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25804</datasheet>
+      <fields>
+        <field name="MPN">0603WAF1002T5E</field>
+        <field name="LCSC">C25804</field>
+        <field name="Footprint">Studio:R_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25804</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Studio" part="R1" description=""/>
+      <property name="MPN" value="0603WAF1002T5E"/>
+      <property name="LCSC" value="C25804"/>
+      <property name="Sheetname" value="Studio"/>
+      <property name="Sheetfile" value="Studio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>250be5b7-df28-5e83-b060-efb2fdb357a9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>10k</value>
+      <footprint>Studio:R_0603_1608Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25804</datasheet>
+      <fields>
+        <field name="MPN">0603WAF1002T5E</field>
+        <field name="LCSC">C25804</field>
+        <field name="Footprint">Studio:R_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25804</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Studio" part="R2" description=""/>
+      <property name="MPN" value="0603WAF1002T5E"/>
+      <property name="LCSC" value="C25804"/>
+      <property name="Sheetname" value="Studio"/>
+      <property name="Sheetfile" value="Studio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d9f662af-880e-5046-8582-99d895599a52</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R3">
+      <value>10k</value>
+      <footprint>Studio:R_0603_1608Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25804</datasheet>
+      <fields>
+        <field name="MPN">0603WAF1002T5E</field>
+        <field name="LCSC">C25804</field>
+        <field name="Footprint">Studio:R_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25804</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Studio" part="R3" description=""/>
+      <property name="MPN" value="0603WAF1002T5E"/>
+      <property name="LCSC" value="C25804"/>
+      <property name="Sheetname" value="Studio"/>
+      <property name="Sheetfile" value="Studio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>41acf53f-8c36-5dcb-8445-7d79d58f3b12</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R4">
+      <value>10k</value>
+      <footprint>Studio:R_0603_1608Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25804</datasheet>
+      <fields>
+        <field name="MPN">0603WAF1002T5E</field>
+        <field name="LCSC">C25804</field>
+        <field name="Footprint">Studio:R_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25804</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Studio" part="R4" description=""/>
+      <property name="MPN" value="0603WAF1002T5E"/>
+      <property name="LCSC" value="C25804"/>
+      <property name="Sheetname" value="Studio"/>
+      <property name="Sheetfile" value="Studio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9b2a0ced-bbd5-5934-a636-d3c20576782d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R5">
+      <value>1k</value>
+      <footprint>Studio:R_0603_1608Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C21190</datasheet>
+      <fields>
+        <field name="MPN">0603WAF1001T5E</field>
+        <field name="LCSC">C21190</field>
+        <field name="Footprint">Studio:R_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C21190</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Studio" part="R5" description=""/>
+      <property name="MPN" value="0603WAF1001T5E"/>
+      <property name="LCSC" value="C21190"/>
+      <property name="Sheetname" value="Studio"/>
+      <property name="Sheetfile" value="Studio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8c8beb0f-c3c1-50a4-915d-87c230c1abe9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R6">
+      <value>10k</value>
+      <footprint>Studio:R_0603_1608Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C25804</datasheet>
+      <fields>
+        <field name="MPN">0603WAF1002T5E</field>
+        <field name="LCSC">C25804</field>
+        <field name="Footprint">Studio:R_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25804</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Studio" part="R6" description=""/>
+      <property name="MPN" value="0603WAF1002T5E"/>
+      <property name="LCSC" value="C25804"/>
+      <property name="Sheetname" value="Studio"/>
+      <property name="Sheetfile" value="Studio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ecf057a6-a230-57c0-8336-d8fc639e2f8b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R7">
+      <value>5k1</value>
+      <footprint>Studio:R_0603_1608Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C23186</datasheet>
+      <fields>
+        <field name="MPN">0603WAF5101T5E</field>
+        <field name="LCSC">C23186</field>
+        <field name="Footprint">Studio:R_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C23186</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Studio" part="R7" description=""/>
+      <property name="MPN" value="0603WAF5101T5E"/>
+      <property name="LCSC" value="C23186"/>
+      <property name="Sheetname" value="Studio"/>
+      <property name="Sheetfile" value="Studio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7da30280-91dd-5e6a-be5f-b61779ceffbf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R8">
+      <value>5k1</value>
+      <footprint>Studio:R_0603_1608Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C23186</datasheet>
+      <fields>
+        <field name="MPN">0603WAF5101T5E</field>
+        <field name="LCSC">C23186</field>
+        <field name="Footprint">Studio:R_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C23186</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Studio" part="R8" description=""/>
+      <property name="MPN" value="0603WAF5101T5E"/>
+      <property name="LCSC" value="C23186"/>
+      <property name="Sheetname" value="Studio"/>
+      <property name="Sheetfile" value="Studio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fae87ed0-d1d0-5629-a836-f44593dc36f6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R9">
+      <value>1k</value>
+      <footprint>Studio:R_0603_1608Metric</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C21190</datasheet>
+      <fields>
+        <field name="MPN">0603WAF1001T5E</field>
+        <field name="LCSC">C21190</field>
+        <field name="Footprint">Studio:R_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C21190</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Studio" part="R9" description=""/>
+      <property name="MPN" value="0603WAF1001T5E"/>
+      <property name="LCSC" value="C21190"/>
+      <property name="Sheetname" value="Studio"/>
+      <property name="Sheetfile" value="Studio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0bd4f3ad-3ae9-5d93-86f1-0ade89b8f4c3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW1">
+      <value>NEXT</value>
+      <footprint>Studio:TS-1187A-B-A-B</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C318884</datasheet>
+      <fields>
+        <field name="MPN">TS-1187A-B-A-B</field>
+        <field name="LCSC">C318884</field>
+        <field name="Footprint">Studio:TS-1187A-B-A-B</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C318884</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Studio" part="SW1" description=""/>
+      <property name="MPN" value="TS-1187A-B-A-B"/>
+      <property name="LCSC" value="C318884"/>
+      <property name="Sheetname" value="Studio"/>
+      <property name="Sheetfile" value="Studio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ad8bd384-a9d9-502b-857e-91828bf93509</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U1">
+      <value>ESP32-C3-WROOM-02-N4</value>
+      <footprint>Studio:ESP32-C3-WROOM-02</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C2934560</datasheet>
+      <fields>
+        <field name="MPN">ESP32-C3-WROOM-02-N4</field>
+        <field name="LCSC">C2934560</field>
+        <field name="Footprint">Studio:ESP32-C3-WROOM-02</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C2934560</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Studio" part="U1" description=""/>
+      <property name="MPN" value="ESP32-C3-WROOM-02-N4"/>
+      <property name="LCSC" value="C2934560"/>
+      <property name="Sheetname" value="Studio"/>
+      <property name="Sheetfile" value="Studio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d940de72-95ad-571a-b93f-8a89095d7e06</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="16"/>
+            <pin num="17"/>
+            <pin num="18"/>
+            <pin num="19"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U2">
+      <value>AP2112K-3.3TRG1</value>
+      <footprint>Studio:SOT-23-5</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C51118</datasheet>
+      <fields>
+        <field name="MPN">AP2112K-3.3TRG1</field>
+        <field name="LCSC">C51118</field>
+        <field name="Footprint">Studio:SOT-23-5</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C51118</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Studio" part="U2" description=""/>
+      <property name="MPN" value="AP2112K-3.3TRG1"/>
+      <property name="LCSC" value="C51118"/>
+      <property name="Sheetname" value="Studio"/>
+      <property name="Sheetfile" value="Studio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ab0cf70e-fc8f-5161-ad39-331d60065f2b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U4">
+      <value>TLV803EA30DBZR</value>
+      <footprint>Studio:SOT-23-3_DBZ</footprint>
+      <datasheet>https://jlcpcb.com/partdetail/C5218924</datasheet>
+      <fields>
+        <field name="MPN">TLV803EA30DBZR</field>
+        <field name="LCSC">C5218924</field>
+        <field name="Footprint">Studio:SOT-23-3_DBZ</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C5218924</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Studio" part="U4" description=""/>
+      <property name="MPN" value="TLV803EA30DBZR"/>
+      <property name="LCSC" value="C5218924"/>
+      <property name="Sheetname" value="Studio"/>
+      <property name="Sheetfile" value="Studio.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>00d464d3-892d-5e5f-8038-ec8170b7730d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Studio" part="C1">
+      <docs>https://jlcpcb.com/partdetail/C14663</docs>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n</field>
+        <field name="Footprint">Studio:C_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C14663</field>
+        <field name="Description"/>
+        <field name="MPN">CC0603KRX7R9BB104</field>
+        <field name="LCSC">C14663</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Studio" part="C2">
+      <docs>https://jlcpcb.com/partdetail/C15850</docs>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">10u</field>
+        <field name="Footprint">Studio:C_0805_2012Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C15850</field>
+        <field name="Description"/>
+        <field name="MPN">CL21A106KAYNNNE</field>
+        <field name="LCSC">C15850</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Studio" part="C3">
+      <docs>https://jlcpcb.com/partdetail/C15849</docs>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">1u</field>
+        <field name="Footprint">Studio:C_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C15849</field>
+        <field name="Description"/>
+        <field name="MPN">CL10A105KB8NNNC</field>
+        <field name="LCSC">C15849</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Studio" part="C4">
+      <docs>https://jlcpcb.com/partdetail/C19666</docs>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">4u7</field>
+        <field name="Footprint">Studio:C_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C19666</field>
+        <field name="Description"/>
+        <field name="MPN">CL10A475KO8NNNC</field>
+        <field name="LCSC">C19666</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Studio" part="C5">
+      <docs>https://jlcpcb.com/partdetail/C15850</docs>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">10u</field>
+        <field name="Footprint">Studio:C_0805_2012Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C15850</field>
+        <field name="Description"/>
+        <field name="MPN">CL21A106KAYNNNE</field>
+        <field name="LCSC">C15850</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Studio" part="C6">
+      <docs>https://jlcpcb.com/partdetail/C14663</docs>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n</field>
+        <field name="Footprint">Studio:C_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C14663</field>
+        <field name="Description"/>
+        <field name="MPN">CC0603KRX7R9BB104</field>
+        <field name="LCSC">C14663</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Studio" part="C7">
+      <docs>https://jlcpcb.com/partdetail/C15850</docs>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">10u</field>
+        <field name="Footprint">Studio:C_0805_2012Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C15850</field>
+        <field name="Description"/>
+        <field name="MPN">CL21A106KAYNNNE</field>
+        <field name="LCSC">C15850</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Studio" part="C8">
+      <docs>https://jlcpcb.com/partdetail/C14663</docs>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n</field>
+        <field name="Footprint">Studio:C_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C14663</field>
+        <field name="Description"/>
+        <field name="MPN">CC0603KRX7R9BB104</field>
+        <field name="LCSC">C14663</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Studio" part="D1">
+      <docs>https://jlcpcb.com/partdetail/C2296</docs>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">KT-0805Y</field>
+        <field name="Footprint">Studio:LED_0805_Y</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C2296</field>
+        <field name="Description"/>
+        <field name="MPN">KT-0805Y</field>
+        <field name="LCSC">C2296</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Studio" part="D2">
+      <docs>https://jlcpcb.com/partdetail/C48260</docs>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">TPD1E10B06DPYR</field>
+        <field name="Footprint">Studio:X1SON-2_DPY</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C48260</field>
+        <field name="Description"/>
+        <field name="MPN">TPD1E10B06DPYR</field>
+        <field name="LCSC">C48260</field>
+      </fields>
+      <pins>
+        <pin num="1" name="IO" type="passive"/>
+        <pin num="2" name="IO" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Studio" part="D3">
+      <docs>https://jlcpcb.com/partdetail/C48260</docs>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">TPD1E10B06DPYR</field>
+        <field name="Footprint">Studio:X1SON-2_DPY</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C48260</field>
+        <field name="Description"/>
+        <field name="MPN">TPD1E10B06DPYR</field>
+        <field name="LCSC">C48260</field>
+      </fields>
+      <pins>
+        <pin num="1" name="IO" type="passive"/>
+        <pin num="2" name="IO" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Studio" part="D4">
+      <docs>https://jlcpcb.com/partdetail/C48260</docs>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">TPD1E10B06DPYR</field>
+        <field name="Footprint">Studio:X1SON-2_DPY</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C48260</field>
+        <field name="Description"/>
+        <field name="MPN">TPD1E10B06DPYR</field>
+        <field name="LCSC">C48260</field>
+      </fields>
+      <pins>
+        <pin num="1" name="IO" type="passive"/>
+        <pin num="2" name="IO" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Studio" part="J1">
+      <docs>https://jlcpcb.com/partdetail/C2988369</docs>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">GT-USB-7010ASV</field>
+        <field name="Footprint">Studio:USB_C_Receptacle_G-Switch_GT-USB-7010ASV</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C2988369</field>
+        <field name="Description"/>
+        <field name="MPN">GT-USB-7010ASV</field>
+        <field name="LCSC">C2988369</field>
+      </fields>
+      <pins>
+        <pin num="A1" name="GND" type="power_out"/>
+        <pin num="A4" name="VBUS" type="power_out"/>
+        <pin num="A5" name="CC1" type="passive"/>
+        <pin num="A6" name="DP" type="passive"/>
+        <pin num="A7" name="DM" type="passive"/>
+        <pin num="A8" name="SBU1" type="passive"/>
+        <pin num="A9" name="VBUS" type="passive"/>
+        <pin num="A12" name="GND" type="passive"/>
+        <pin num="B1" name="GND" type="passive"/>
+        <pin num="B4" name="VBUS" type="passive"/>
+        <pin num="B5" name="CC2" type="passive"/>
+        <pin num="B6" name="DP" type="passive"/>
+        <pin num="B7" name="DM" type="passive"/>
+        <pin num="B8" name="SBU2" type="passive"/>
+        <pin num="B9" name="VBUS" type="passive"/>
+        <pin num="B12" name="GND" type="passive"/>
+        <pin num="SH" name="SHIELD" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Studio" part="J3">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">UART POGO</field>
+        <field name="Footprint">Studio:PROG_5_POGO</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+        <field name="MPN">PCB ONLY</field>
+        <field name="LCSC"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="passive"/>
+        <pin num="2" name="EN" type="passive"/>
+        <pin num="3" name="IO9" type="passive"/>
+        <pin num="4" name="TX" type="passive"/>
+        <pin num="5" name="RX" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Studio" part="J4">
+      <docs>https://lewandowscy.pl/modul-radiowy-rf-cc1101-433mhz-spi-antena-sprezynowa-(ard-cc1101-red).html</docs>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">AS07-M1101S</field>
+        <field name="Footprint">Studio:CC1101_RED</field>
+        <field name="Datasheet">https://lewandowscy.pl/modul-radiowy-rf-cc1101-433mhz-spi-antena-sprezynowa-(ard-cc1101-red).html</field>
+        <field name="Description"/>
+        <field name="MPN">ARD-CC1101-RED</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VCC" type="passive"/>
+        <pin num="2" name="GDO0" type="passive"/>
+        <pin num="3" name="CSN" type="passive"/>
+        <pin num="4" name="SCK" type="passive"/>
+        <pin num="5" name="MOSI" type="passive"/>
+        <pin num="6" name="MISO" type="passive"/>
+        <pin num="7" name="GDO2" type="passive"/>
+        <pin num="8" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Studio" part="J5">
+      <docs>https://lewandowscy.pl/modul-radiowy-rf-cc1101-433mhz-spi-antena-sprezynowa-(ard-cc1101-blue).html</docs>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">E07-M1101D</field>
+        <field name="Footprint">Studio:CC1101_BLUE</field>
+        <field name="Datasheet">https://lewandowscy.pl/modul-radiowy-rf-cc1101-433mhz-spi-antena-sprezynowa-(ard-cc1101-blue).html</field>
+        <field name="Description"/>
+        <field name="MPN">ARD-CC1101-BLUE</field>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="passive"/>
+        <pin num="2" name="VCC" type="passive"/>
+        <pin num="3" name="GDO0" type="passive"/>
+        <pin num="4" name="CSN" type="passive"/>
+        <pin num="5" name="SCK" type="passive"/>
+        <pin num="6" name="MOSI" type="passive"/>
+        <pin num="7" name="MISO" type="passive"/>
+        <pin num="8" name="GDO2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Studio" part="R1">
+      <docs>https://jlcpcb.com/partdetail/C25804</docs>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">10k</field>
+        <field name="Footprint">Studio:R_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25804</field>
+        <field name="Description"/>
+        <field name="MPN">0603WAF1002T5E</field>
+        <field name="LCSC">C25804</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Studio" part="R2">
+      <docs>https://jlcpcb.com/partdetail/C25804</docs>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">10k</field>
+        <field name="Footprint">Studio:R_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25804</field>
+        <field name="Description"/>
+        <field name="MPN">0603WAF1002T5E</field>
+        <field name="LCSC">C25804</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Studio" part="R3">
+      <docs>https://jlcpcb.com/partdetail/C25804</docs>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">10k</field>
+        <field name="Footprint">Studio:R_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25804</field>
+        <field name="Description"/>
+        <field name="MPN">0603WAF1002T5E</field>
+        <field name="LCSC">C25804</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Studio" part="R4">
+      <docs>https://jlcpcb.com/partdetail/C25804</docs>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">10k</field>
+        <field name="Footprint">Studio:R_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25804</field>
+        <field name="Description"/>
+        <field name="MPN">0603WAF1002T5E</field>
+        <field name="LCSC">C25804</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Studio" part="R5">
+      <docs>https://jlcpcb.com/partdetail/C21190</docs>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">1k</field>
+        <field name="Footprint">Studio:R_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C21190</field>
+        <field name="Description"/>
+        <field name="MPN">0603WAF1001T5E</field>
+        <field name="LCSC">C21190</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Studio" part="R6">
+      <docs>https://jlcpcb.com/partdetail/C25804</docs>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">10k</field>
+        <field name="Footprint">Studio:R_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C25804</field>
+        <field name="Description"/>
+        <field name="MPN">0603WAF1002T5E</field>
+        <field name="LCSC">C25804</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Studio" part="R7">
+      <docs>https://jlcpcb.com/partdetail/C23186</docs>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">5k1</field>
+        <field name="Footprint">Studio:R_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C23186</field>
+        <field name="Description"/>
+        <field name="MPN">0603WAF5101T5E</field>
+        <field name="LCSC">C23186</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Studio" part="R8">
+      <docs>https://jlcpcb.com/partdetail/C23186</docs>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">5k1</field>
+        <field name="Footprint">Studio:R_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C23186</field>
+        <field name="Description"/>
+        <field name="MPN">0603WAF5101T5E</field>
+        <field name="LCSC">C23186</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Studio" part="R9">
+      <docs>https://jlcpcb.com/partdetail/C21190</docs>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">1k</field>
+        <field name="Footprint">Studio:R_0603_1608Metric</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C21190</field>
+        <field name="Description"/>
+        <field name="MPN">0603WAF1001T5E</field>
+        <field name="LCSC">C21190</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Studio" part="SW1">
+      <docs>https://jlcpcb.com/partdetail/C318884</docs>
+      <fields>
+        <field name="Reference">SW</field>
+        <field name="Value">NEXT</field>
+        <field name="Footprint">Studio:TS-1187A-B-A-B</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C318884</field>
+        <field name="Description"/>
+        <field name="MPN">TS-1187A-B-A-B</field>
+        <field name="LCSC">C318884</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Studio" part="U1">
+      <docs>https://jlcpcb.com/partdetail/C2934560</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">ESP32-C3-WROOM-02-N4</field>
+        <field name="Footprint">Studio:ESP32-C3-WROOM-02</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C2934560</field>
+        <field name="Description"/>
+        <field name="MPN">ESP32-C3-WROOM-02-N4</field>
+        <field name="LCSC">C2934560</field>
+      </fields>
+      <pins>
+        <pin num="1" name="3V3" type="power_in"/>
+        <pin num="2" name="EN" type="input"/>
+        <pin num="3" name="IO4" type="output"/>
+        <pin num="4" name="IO5" type="output"/>
+        <pin num="5" name="IO6" type="output"/>
+        <pin num="6" name="IO7" type="input"/>
+        <pin num="7" name="IO8" type="bidirectional"/>
+        <pin num="8" name="IO9" type="input"/>
+        <pin num="9" name="GND" type="power_in"/>
+        <pin num="10" name="IO10" type="input"/>
+        <pin num="11" name="RXD0" type="input"/>
+        <pin num="12" name="TXD0" type="output"/>
+        <pin num="13" name="IO18" type="bidirectional"/>
+        <pin num="14" name="IO19" type="bidirectional"/>
+        <pin num="15" name="IO3" type="output"/>
+        <pin num="16" name="IO2" type="input"/>
+        <pin num="17" name="IO1" type="input"/>
+        <pin num="18" name="IO0" type="input"/>
+        <pin num="19" name="EP" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Studio" part="U2">
+      <docs>https://jlcpcb.com/partdetail/C51118</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">AP2112K-3.3TRG1</field>
+        <field name="Footprint">Studio:SOT-23-5</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C51118</field>
+        <field name="Description"/>
+        <field name="MPN">AP2112K-3.3TRG1</field>
+        <field name="LCSC">C51118</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VIN" type="power_in"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="EN" type="input"/>
+        <pin num="4" name="NC" type="passive"/>
+        <pin num="5" name="VOUT" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="Studio" part="U4">
+      <docs>https://jlcpcb.com/partdetail/C5218924</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TLV803EA30DBZR</field>
+        <field name="Footprint">Studio:SOT-23-3_DBZ</field>
+        <field name="Datasheet">https://jlcpcb.com/partdetail/C5218924</field>
+        <field name="Description"/>
+        <field name="MPN">TLV803EA30DBZR</field>
+        <field name="LCSC">C5218924</field>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="power_in"/>
+        <pin num="2" name="~{RESET}" type="open_collector"/>
+        <pin num="3" name="VDD" type="power_in"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Studio">
+      <uri>${KIPRJMOD}/Studio.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="ANODE" class="Default">
+      <node ref="D1" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="R5" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="2" name="BOOT" class="Default">
+      <node ref="J3" pin="3" pinfunction="IO9_3" pintype="passive"/>
+      <node ref="R3" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U1" pin="8" pinfunction="IO9_8" pintype="input"/>
+    </net>
+    <net code="3" name="CC1" class="Default">
+      <node ref="D3" pin="1" pinfunction="IO_1" pintype="passive"/>
+      <node ref="J1" pin="A5" pinfunction="CC1_A5" pintype="passive"/>
+      <node ref="R7" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="4" name="CC2" class="Default">
+      <node ref="D4" pin="1" pinfunction="IO_1" pintype="passive"/>
+      <node ref="J1" pin="B5" pinfunction="CC2_B5" pintype="passive"/>
+      <node ref="R8" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="5" name="CSN" class="Default">
+      <node ref="J4" pin="3" pinfunction="CSN_3" pintype="passive"/>
+      <node ref="J5" pin="4" pinfunction="CSN_4" pintype="passive"/>
+      <node ref="R6" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="IO4_3" pintype="output"/>
+    </net>
+    <net code="6" name="EN" class="Default">
+      <node ref="C3" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="J3" pin="2" pinfunction="EN_2" pintype="passive"/>
+      <node ref="R1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R9" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="EN_2" pintype="input"/>
+    </net>
+    <net code="7" name="GND" class="Default">
+      <node ref="C1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C3" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C4" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C5" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C6" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C7" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C8" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="D1" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D2" pin="2" pinfunction="IO_2" pintype="passive"/>
+      <node ref="D3" pin="2" pinfunction="IO_2" pintype="passive"/>
+      <node ref="D4" pin="2" pinfunction="IO_2" pintype="passive"/>
+      <node ref="J1" pin="A1" pinfunction="GND_A1" pintype="power_out"/>
+      <node ref="J1" pin="A12" pinfunction="GND_A12" pintype="passive"/>
+      <node ref="J1" pin="B1" pinfunction="GND_B1" pintype="passive"/>
+      <node ref="J1" pin="B12" pinfunction="GND_B12" pintype="passive"/>
+      <node ref="J1" pin="SH" pinfunction="SHIELD_SH" pintype="passive"/>
+      <node ref="J3" pin="1" pinfunction="GND_1" pintype="passive"/>
+      <node ref="J4" pin="8" pinfunction="GND_8" pintype="passive"/>
+      <node ref="J5" pin="1" pinfunction="GND_1" pintype="passive"/>
+      <node ref="R7" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R8" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="SW1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U1" pin="19" pinfunction="EP_19" pintype="power_in"/>
+      <node ref="U1" pin="9" pinfunction="GND_9" pintype="power_in"/>
+      <node ref="U2" pin="2" pinfunction="GND_2" pintype="power_in"/>
+      <node ref="U4" pin="1" pinfunction="GND_1" pintype="power_in"/>
+    </net>
+    <net code="8" name="IO2" class="Default">
+      <node ref="R4" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U1" pin="16" pinfunction="IO2_16" pintype="input"/>
+    </net>
+    <net code="9" name="IO8" class="Default">
+      <node ref="R2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U1" pin="7" pinfunction="IO8_7" pintype="bidirectional"/>
+    </net>
+    <net code="10" name="LED" class="Default">
+      <node ref="R5" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="15" pinfunction="IO3_15" pintype="output"/>
+    </net>
+    <net code="11" name="MISO" class="Default">
+      <node ref="J4" pin="6" pinfunction="MISO_6" pintype="passive"/>
+      <node ref="J5" pin="7" pinfunction="MISO_7" pintype="passive"/>
+      <node ref="U1" pin="6" pinfunction="IO7_6" pintype="input"/>
+    </net>
+    <net code="12" name="MOSI" class="Default">
+      <node ref="J4" pin="5" pinfunction="MOSI_5" pintype="passive"/>
+      <node ref="J5" pin="6" pinfunction="MOSI_6" pintype="passive"/>
+      <node ref="U1" pin="5" pinfunction="IO6_5" pintype="output"/>
+    </net>
+    <net code="13" name="NEXT" class="Default">
+      <node ref="SW1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="17" pinfunction="IO1_17" pintype="input"/>
+    </net>
+    <net code="14" name="RESET_N" class="Default">
+      <node ref="R9" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U4" pin="2" pinfunction="~{RESET}_2" pintype="open_collector"/>
+    </net>
+    <net code="15" name="RX" class="Default">
+      <node ref="J3" pin="5" pinfunction="RX_5" pintype="passive"/>
+      <node ref="U1" pin="11" pinfunction="RXD0_11" pintype="input"/>
+    </net>
+    <net code="16" name="SCK" class="Default">
+      <node ref="J4" pin="4" pinfunction="SCK_4" pintype="passive"/>
+      <node ref="J5" pin="5" pinfunction="SCK_5" pintype="passive"/>
+      <node ref="U1" pin="4" pinfunction="IO5_4" pintype="output"/>
+    </net>
+    <net code="17" name="TX" class="Default">
+      <node ref="J3" pin="4" pinfunction="TX_4" pintype="passive"/>
+      <node ref="U1" pin="12" pinfunction="TXD0_12" pintype="output"/>
+    </net>
+    <net code="18" name="V3V3" class="Default">
+      <node ref="C1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C5" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C6" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C7" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C8" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="J4" pin="1" pinfunction="VCC_1" pintype="passive"/>
+      <node ref="J5" pin="2" pinfunction="VCC_2" pintype="passive"/>
+      <node ref="R1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R3" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R4" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R6" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="3V3_1" pintype="power_in"/>
+      <node ref="U2" pin="5" pinfunction="VOUT_5" pintype="power_out"/>
+      <node ref="U4" pin="3" pinfunction="VDD_3" pintype="power_in"/>
+    </net>
+    <net code="19" name="VBUS" class="Default">
+      <node ref="C4" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="D2" pin="1" pinfunction="IO_1" pintype="passive"/>
+      <node ref="J1" pin="A4" pinfunction="VBUS_A4" pintype="power_out"/>
+      <node ref="J1" pin="A9" pinfunction="VBUS_A9" pintype="passive"/>
+      <node ref="J1" pin="B4" pinfunction="VBUS_B4" pintype="passive"/>
+      <node ref="J1" pin="B9" pinfunction="VBUS_B9" pintype="passive"/>
+      <node ref="U2" pin="1" pinfunction="VIN_1" pintype="power_in"/>
+      <node ref="U2" pin="3" pinfunction="EN_3" pintype="input"/>
+    </net>
+    <net code="20" name="unconnected-(J1-DM-PadA7)" class="Default">
+      <node ref="J1" pin="A7" pinfunction="DM_A7" pintype="passive+no_connect"/>
+    </net>
+    <net code="21" name="unconnected-(J1-DM-PadB7)" class="Default">
+      <node ref="J1" pin="B7" pinfunction="DM_B7" pintype="passive+no_connect"/>
+    </net>
+    <net code="22" name="unconnected-(J1-DP-PadA6)" class="Default">
+      <node ref="J1" pin="A6" pinfunction="DP_A6" pintype="passive+no_connect"/>
+    </net>
+    <net code="23" name="unconnected-(J1-DP-PadB6)" class="Default">
+      <node ref="J1" pin="B6" pinfunction="DP_B6" pintype="passive+no_connect"/>
+    </net>
+    <net code="24" name="unconnected-(J1-SBU1-PadA8)" class="Default">
+      <node ref="J1" pin="A8" pinfunction="SBU1_A8" pintype="passive+no_connect"/>
+    </net>
+    <net code="25" name="unconnected-(J1-SBU2-PadB8)" class="Default">
+      <node ref="J1" pin="B8" pinfunction="SBU2_B8" pintype="passive+no_connect"/>
+    </net>
+    <net code="26" name="unconnected-(J4-GDO0-Pad2)" class="Default">
+      <node ref="J4" pin="2" pinfunction="GDO0_2" pintype="passive+no_connect"/>
+    </net>
+    <net code="27" name="unconnected-(J4-GDO2-Pad7)" class="Default">
+      <node ref="J4" pin="7" pinfunction="GDO2_7" pintype="passive+no_connect"/>
+    </net>
+    <net code="28" name="unconnected-(J5-GDO0-Pad3)" class="Default">
+      <node ref="J5" pin="3" pinfunction="GDO0_3" pintype="passive+no_connect"/>
+    </net>
+    <net code="29" name="unconnected-(J5-GDO2-Pad8)" class="Default">
+      <node ref="J5" pin="8" pinfunction="GDO2_8" pintype="passive+no_connect"/>
+    </net>
+    <net code="30" name="unconnected-(U1-IO0-Pad18)" class="Default">
+      <node ref="U1" pin="18" pinfunction="IO0_18" pintype="input+no_connect"/>
+    </net>
+    <net code="31" name="unconnected-(U1-IO10-Pad10)" class="Default">
+      <node ref="U1" pin="10" pinfunction="IO10_10" pintype="input+no_connect"/>
+    </net>
+    <net code="32" name="unconnected-(U1-IO18-Pad13)" class="Default">
+      <node ref="U1" pin="13" pinfunction="IO18_13" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="33" name="unconnected-(U1-IO19-Pad14)" class="Default">
+      <node ref="U1" pin="14" pinfunction="IO19_14" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="34" name="unconnected-(U2-NC-Pad4)" class="Default">
+      <node ref="U2" pin="4" pinfunction="NC_4" pintype="passive+no_connect"/>
+    </net>
+  </nets>
+</export>

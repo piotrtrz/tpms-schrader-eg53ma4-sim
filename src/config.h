@@ -5,7 +5,7 @@
 #define FW_VERSION "2.0.0-rc.1"
 
 #ifdef TPMS_STUDIO_B1
-/* U1 ESP32-C3-WROOM-02, U3 E07-400M10S. FIFO polling, no GDO. */
+/* Studio B1/B2 (U3) and B3 (J4 or J5) share SPI. FIFO polling, no GDO. */
 #define PIN_CC1101_SCK 5
 #define PIN_CC1101_MISO 7
 #define PIN_CC1101_MOSI 6

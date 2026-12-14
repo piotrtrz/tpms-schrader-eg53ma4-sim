@@ -15,7 +15,9 @@ w obsłudze UART i numeru seryjnego. Aby użyć bieżącego DEV, najpierw urucho
 w `../artifacts/studio-dev/`. Stamtąd uruchamiaj poniższe polecenia wgrywania.
 Procedura dotyczy tylko niezabezpieczonych prototypów.
 
-> **Nowsza płytka [B2](hardware/B2/README.md)** ma ochronę ESD, nadzór napięcia i zmienione filtrowanie. [Pakiet B2 do zamówienia](hardware/B2/Studio_B2_order.zip). Dla B2 przewidziano ten sam firmware co dla B1. Poniższe pliki PCB i wycena dotyczą B1.
+> **[Studio B3.3](hardware/B3/README.md)** przyjmuje jeden z dwóch modułów CC1101 od Lewandowskich. RED i BLUE zachowują fabryczną listwę. Pod wybranym radiem przykleja się jedną drukowaną podkładkę 9 × 6 mm. [Przymiar RED i BLUE](hardware/B3/Fit_B3.pdf) · [Pakiet B3](hardware/B3/Studio_B3_order.zip) · [Obudowa B3](case/B3/). Ten sam profil firmware B1.
+
+> **Płytka [B2](hardware/B2/README.md)** ma ochronę ESD, nadzór napięcia i zmienione filtrowanie. [Pakiet B2 do zamówienia](hardware/B2/Studio_B2_order.zip). Dla B2 przewidziano ten sam firmware co dla B1. Poniższe pliki PCB i wycena dotyczą B1.
 
 [Panel demonstracyjny](web/index.html) · [Montaż i przymiar klipsa](Montaz_B1.pdf) · [Schemat](hardware/Schematic.pdf) · [KiCad 10](hardware/Studio.kicad_pro) · [Obudowa ze sprężynką](case/Spring.step)
 

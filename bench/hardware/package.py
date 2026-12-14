@@ -13,11 +13,12 @@ groups = {}
 refs = set()
 net = ET.parse("checks/net.xml")
 revision = net.findtext("design/sheet/title_block/rev")
-assert revision in ("B1", "B2"), revision
-assert (Path.cwd().name == "B2") == (revision == "B2")
+assert revision in ("B1", "B2", "B3.3"), revision
+revision = revision.split(".")[0]  # Stable package names within the B3 family
+assert Path.cwd().name == ("hardware" if revision == "B1" else revision)
 for part in net.findall("components/comp"):
     ref = part.attrib["ref"]
-    if ref in ("J3", "ANT1"):
+    if ref in ("J3", "ANT1") or (revision == "B3" and ref in ("J4", "J5")):
         continue
     code = part.findtext("fields/field[@name='LCSC']")
     assert parts[code]["mpn"] == part.findtext("fields/field[@name='MPN']")
@@ -28,7 +29,7 @@ for part in net.findall("components/comp"):
 
 def write(path, header, rows):
     with open(path, "w", encoding="utf-8-sig", newline="") as out:
-        writer = csv.writer(out, lineterminator="\n" if revision == "B2" else "\r\n")
+        writer = csv.writer(out, lineterminator="\n" if revision != "B1" else "\r\n")
         writer.writerow(header)
         writer.writerows(rows)
 
@@ -62,7 +63,7 @@ with open("checks/pos.csv") as f:
         dy, angle = placement.get(codes[ref], (0, 0))
         y = float(row["PosY"]) + dy
         cpl.append([ref, f'{float(row["PosX"]):.4f}mm', f'{y:.4f}mm', "Top", (float(row["Rot"])+angle) % 360])
-assert len(cpl) == len(refs) == {"B1": 21, "B2": 27}[revision]
+assert len(cpl) == len(refs) == {"B1": 21, "B2": 27, "B3": 26}[revision]
 assert {r[0] for r in cpl} == refs
 write(dest/f"BOM_{revision}.csv", ["Comment","Designator","Footprint","LCSC Part #","MPN","Quantity"], bom)
 write(dest/f"CPL_{revision}.csv", ["Designator","Mid X","Mid Y","Layer","Rotation"], cpl)
@@ -72,7 +73,7 @@ print("5 boards, components USD", round(sum(c[6] for c in cost), 4))
 # Indicative Economic rates checked 2026-12-13. The cart determines actual
 # joint counts, feeder exemptions, shield assembly and inspection charges.
 rates = "https://jlcpcb.com/help/article/pcb-assembly-price"
-joints = 111 if revision == "B2" else 100
+joints = {"B1": 100, "B2": 111, "B3": 89}[revision]
 estimate = [
     ["Części do montażu", 1, round(sum(c[6] for c in cost), 4), "Cost_5.csv"],
     ["PCB dwuwarstwowe, cena od", 1, 2, "https://jlcpcb.com/blog/flexible-pcb-cost"],
@@ -80,11 +81,15 @@ estimate = [
     ["Szablon", 1, 1.53, rates],
     ["Podajniki, bez zwolnień", sum(c[2] == "expand" for c in cost), 3.07, rates],
     [f"Montaż SMT, założono ok. {joints} lutów na płytkę", 5 * joints, 0.0016, rates],
-    ["Sprężynki AILM005 luzem", 5, 0.1097, "https://www.lcsc.com/product-detail/C55084675.html"],
 ]
+if revision != "B3":
+    estimate.append(["Sprężynki AILM005 luzem", 5, 0.1097, "https://www.lcsc.com/product-detail/C55084675.html"])
 rows = [[name, qty, price, round(qty*price, 4), source] for name, qty, price, source in estimate]
 total = sum(r[3] for r in rows)
-rows += [["Szacunek bez dostaw, podatków i dopłat", 5, round(total/5, 2), round(total, 2), ""]]
+summary = "Szacunek bez dostaw, podatków i dopłat"
+if revision == "B3":
+    summary += " oraz bez ręcznie montowanego radia"
+rows += [[summary, 5, round(total/5, 2), round(total, 2), ""]]
 write("Estimate_5.csv", ["Pozycja", "Ilość", "Stawka USD", "Koszt USD", "Źródło"], rows)
 files = sorted(Path(sys.argv[1]).glob("Studio*"))
 assert len([p for p in files if p.suffix == ".drl"]) == 2

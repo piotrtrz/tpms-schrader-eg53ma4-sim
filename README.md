@@ -1,6 +1,8 @@
 # Schrader EG53MA4 TPMS Simulator — ESP32-S2-MINI + CC1101
 
-> [Studio B2 — USB-C board and assembly files](bench/hardware/B2/README.md) · [Order package](bench/hardware/B2/Studio_B2_order.zip)
+> **[Studio B3.3 — RED or BLUE CC1101 module](bench/hardware/B3/README.md)** · [B3.3 order package](bench/hardware/B3/Studio_B3_order.zip) · [Check the fit before ordering](bench/hardware/B3/Fit_B3.pdf)
+>
+> [Studio B2 — USB-C board and assembly files](bench/hardware/B2/README.md) · [B2 order package](bench/hardware/B2/Studio_B2_order.zip)
 >
 > [TPMS Studio B1 — panel WWW, dokumentacja, KiCad i firmware dla ESP32-C3](bench/README.md) · [Demo offline](bench/web/index.html)
 

@@ -1,0 +1,8 @@
+﻿Pozycja,Ilość,Stawka USD,Koszt USD,Źródło
+Części do montażu,1,21.8191,21.8191,Cost_5.csv
+"PCB dwuwarstwowe, cena od",1,2,2,https://jlcpcb.com/blog/flexible-pcb-cost
+Przygotowanie montażu,1,8.18,8.18,https://jlcpcb.com/help/article/pcb-assembly-price
+Szablon,1,1.53,1.53,https://jlcpcb.com/help/article/pcb-assembly-price
+"Podajniki, bez zwolnień",5,3.07,15.35,https://jlcpcb.com/help/article/pcb-assembly-price
+"Montaż SMT, założono ok. 89 lutów na płytkę",445,0.0016,0.712,https://jlcpcb.com/help/article/pcb-assembly-price
+"Szacunek bez dostaw, podatków i dopłat oraz bez ręcznie montowanego radia",5,9.92,49.59,

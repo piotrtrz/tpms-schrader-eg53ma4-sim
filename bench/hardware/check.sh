@@ -5,8 +5,8 @@ scripts=$PWD
 revision=${1:-B1}
 case "$revision" in
     B1) ;;
-    B2) cd B2 ;;
-    *) echo "Usage: $0 [B1|B2]" >&2; exit 2 ;;
+    B2|B3) cd "$revision" ;;
+    *) echo "Usage: $0 [B1|B2|B3]" >&2; exit 2 ;;
 esac
 mkdir -p checks
 kicad-cli sch erc --exit-code-violations -o checks/ERC.txt Studio.kicad_sch
@@ -25,4 +25,11 @@ if [[ "$revision" == B2 ]]; then
         JLCPCB/FAB_B2_DFM.zip JLCPCB/BOM_B2.csv JLCPCB/CPL_B2.csv \
         ../ANT1_LCSC_5.csv THT_B2.csv \
         Assembly.pdf Schematic.pdf Estimate_5.csv Cost_5.csv ORDER.md
+fi
+if [[ "$revision" == B3 ]]; then
+    for file in ORDER.md THT_B3.csv Fit_B3.pdf ../../case/B3/{B3,B3_Lid,RED_spacer,BLUE_spacer}.stl; do test -s "$file"; done
+    python3 -m zipfile -c Studio_B3_order.zip \
+        JLCPCB/FAB_B3_DFM.zip JLCPCB/BOM_B3.csv JLCPCB/CPL_B3.csv \
+        Assembly.pdf Schematic.pdf Estimate_5.csv Cost_5.csv ORDER.md THT_B3.csv Fit_B3.pdf \
+        ../../case/B3/{B3,B3_Lid,RED_spacer,BLUE_spacer}.stl
 fi

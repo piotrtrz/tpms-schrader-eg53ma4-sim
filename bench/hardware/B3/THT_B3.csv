@@ -1,0 +1,3 @@
+﻿Wariant alternatywny,Pozycja,Symbol,Moduł,Raster mm,Na 1 PCB,Przykład na 5 PCB,Cena PLN za szt.,Podkładka STL,Liczba podkładek w przykładzie,Link
+RED,J4,ARD-CC1101-RED,AS07-M1101S,1.27,1,4,9,RED_spacer.stl,4,https://lewandowscy.pl/modul-radiowy-rf-cc1101-433mhz-spi-antena-sprezynowa-%28ard-cc1101-red%29.html
+BLUE,J5,ARD-CC1101-BLUE,E07-M1101D,2.54,1,1,11,BLUE_spacer.stl,1,https://lewandowscy.pl/modul-radiowy-rf-cc1101-433mhz-spi-antena-sprezynowa-%28ard-cc1101-blue%29.html

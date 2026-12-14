@@ -50,12 +50,15 @@ def print_mesh(part, path):
     assert all(a != b and count == edges[b, a] == 1 for (a, b), count in edges.items())
     path.write_bytes(data)
 
-def footprint(sma):
+def footprint(sma, b3=False):
+    if b3:
+        assert not sma
+        return (-7.525, 79.55)
     # Centre and full length along Y. Allow room across the entire antenna end.
     return (10.95, 42.6) if sma else (2.475, 59.55)
 
-def make_tray(sma):
-    mid, depth = footprint(sma)
+def make_tray(sma, b3=False):
+    mid, depth = footprint(sma, b3)
     b = block(22.25,mid,0,49,depth,ceiling,3)
     b -= block(22.25,mid,1.8,45.3,depth-3.7,18,1.15)
     # USB cutout accommodates the plug moulding and allows insertion at an angle.
@@ -67,7 +70,7 @@ def make_tray(sma):
         b += block(x,y,1.79,w,h,board_z-1.79)
     for x in switches:
         b += post(x,21.45,1.79,6,board_z-1.79)
-    for x in (4,11,22):
+    for x in ((11,22) if b3 else (4,11,22)):
         b += block(x,-1,1.79,3.5,1.55,3.2)
     for x in (11,38):
         b += block(x,30.36,1.79,4,.4,3.4)
@@ -75,23 +78,23 @@ def make_tray(sma):
         for y in (5,22):
             b += block(x,y,1.79,.32,4,3.2)
     for x in (-.35,44.85):
-        for y in (-3 if sma else -18,25):
+        for y in (-3 if sma else (-38 if b3 else -18),25):
             b -= axial(x,y-1.6,13.55,1.4,3.2)
     return b
 
-def make_lid(sma):
-    mid, depth = footprint(sma)
+def make_lid(sma, b3=False):
+    mid, depth = footprint(sma, b3)
     a = block(22.25,mid,ceiling,49,depth,1.6,3)
     # Short friction tabs inside the rim. Avoid the SMA nut and USB opening.
     for x in (0.25,44.25):
-        for y in (-3 if sma else -18,25):
+        for y in (-3 if sma else (-38 if b3 else -18),25):
             a += block(x,y,12.8,1.2,6,2)
             a += axial(-.18 if x<1 else 44.68,y-1,13.55,.88,2)
-    for y in (-7.82 if sma else -24.77,29.72):
+    for y in (-7.82 if sma else (-44.77 if b3 else -24.77),29.72):
         a += block(30 if y<0 else 10,y,12.8,9,1.2,2)
     # Retain the board on bare areas. All pogo contacts remain accessible
     # when the board is taken out of the tray.
-    for x,y in [(10,1.05),(41,15.45),(36,28.5),(4,27.7)]:
+    for x,y in [(18,6) if b3 else (10,1.05),(41,15.45),(36,28.5),(4,27.7)]:
         a += post(x,y,top+.15,1.7,ceiling-top)
     for x in switches:
         # Leave a printable web between the slot and the LED aperture.
@@ -113,35 +116,28 @@ def make_lid(sma):
     a -= Pos(0,0,15.75) * extrude(arrow, amount=.6)
     return a
 
-def board():
-    pcb = block(22.25,15,board_z,44.5,30,1.6) - post(16.95,1.05,3,.85,3)
+def board(b3=False):
+    pcb = block(22.25,15,board_z,44.5,30,1.6)
+    if b3:
+        for i in range(8):
+            pcb -= post(2.55+i*1.27,23.8,3,.75,3)
+            pcb -= post(5+i//2*2.54,21.95-i%2*2.54,3,1.05,3)
+    else:
+        pcb -= post(16.95,1.05,3,.85,3)
     for i in range(5):
         pcb -= post(41.1,27.8-2.54*i,3,.5,3)
     yield coloured(pcb,'PCB','seagreen')
     yield coloured(block(34,4,top,18,20,3.2),'ESP32 + antenna','silver')
-    yield coloured(block(10.15,12.2,top,14,20,3.2),'E07','darkgreen')
+    if not b3:
+        yield coloured(block(10.15,12.2,top,14,20,3.2),'E07','darkgreen')
     yield coloured(block(usb_x,27.35,top,9,7.35,3.4),'USB C','silver')
     for x in switches:
         yield coloured(block(x,21.45,top,5.1,5.1,1.5),'SW','gray')
     yield coloured(block(led_x,22.5,top,1.25,2,1.1),'LED','gold')
 
-for sma in (False,True):
-    name = 'SMA' if sma else 'Spring'
-    lid = coloured(make_lid(sma),'Cover','lightsteelblue')
-    assert lid.is_valid and len(lid.solids())==1
-    tray = coloured(make_tray(sma),'Tray','steelblue')
-    assert tray.is_valid and len(tray.solids())==1
-    items = list(board())
-    # Simplified clearance volumes. No claim of fit for a particular cable.
-    if sma:
-        items.extend([coloured(axial(6,-17,8.0,6.35,8.5),'Thread','gold'),
-                      coloured(axial(6,-8.5,8.0,10.5,6),'Shoulder','gold')])
-    else:
-        # AILM005 nominal 24.6 mm with a 20.1 mm winding, 2 mm bent leg.
-        spring = axial(16.95,-23.55,5.25,5,20.1)
-        spring += axial(16.95,-3.5,5.25,.5,4.55)
-        spring += post(16.95,1.05,3.25,.5,2)
-        items.append(coloured(spring,'AILM005 envelope','orange'))
+def export_assembly(name, tray, lid, items, out):
+    for part in (tray, lid):
+        assert part.is_valid and len(part.solids()) == 1
     for i,part in enumerate([tray,lid]+items):
         for other in ([tray,lid]+items)[:i]:
             overlap = part.intersect(other)
@@ -151,7 +147,26 @@ for sma in (False,True):
     tray, lid = tray.mirror(Plane.XZ), lid.mirror(Plane.XZ)
     for i, original in enumerate(items):
         items[i] = coloured(original.mirror(Plane.XZ),original.label,original.color)
-    print_mesh(Pos(0,0,16.2)*Rot(180,0,0)*lid, OUT/(name+'_Lid.stl'))
-    export_step(Compound(children=[tray,lid]+items), OUT/(name+'.step'))
-    print_mesh(tray, OUT/(name+'.stl'))
+    print_mesh(Pos(0,0,16.2)*Rot(180,0,0)*lid, out/(name+'_Lid.stl'))
+    export_step(Compound(children=[tray,lid]+items), out/(name+'.step'))
+    print_mesh(tray, out/(name+'.stl'))
     print(name, 'OK')
+
+
+if __name__ == "__main__":
+    for sma in (False,True):
+        name = 'SMA' if sma else 'Spring'
+        lid = coloured(make_lid(sma),'Cover','lightsteelblue')
+        tray = coloured(make_tray(sma),'Tray','steelblue')
+        items = list(board())
+        # Simplified clearance volumes. No claim of fit for a particular cable.
+        if sma:
+            items.extend([coloured(axial(6,-17,8.0,6.35,8.5),'Thread','gold'),
+                          coloured(axial(6,-8.5,8.0,10.5,6),'Shoulder','gold')])
+        else:
+            # AILM005 nominal 24.6 mm with a 20.1 mm winding, 2 mm bent leg.
+            spring = axial(16.95,-23.55,5.25,5,20.1)
+            spring += axial(16.95,-3.5,5.25,.5,4.55)
+            spring += post(16.95,1.05,3.25,.5,2)
+            items.append(coloured(spring,'AILM005 envelope','orange'))
+        export_assembly(name, tray, lid, items, OUT)
