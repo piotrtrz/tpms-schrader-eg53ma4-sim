@@ -184,6 +184,7 @@ addresses are described in
 [VALIDATION](docs/VALIDATION.md#artifacts-and-flashing). The release candidate
 does not include a CC1101 test result or a car test.
 
-The ESP32-S2 image above is for development only. For the ESP32-C3 Studio
-B1/B2 DEV and PROD builds, device labels and signed updates, see
-[SECURITY](docs/SECURITY.md).
+The ESP32-S2 image above is for development only. For ESP32-C3 Studio B1/B2,
+see [Studio DEV](bench/README.md). Production builds, signing and updates
+are maintained in [secure-device-factory](https://github.com/piotrtrz/secure-device-factory)
+under the `tpsim` profile.

@@ -1,6 +1,8 @@
 # TPMS Studio B1
 
-**DEV i PROD dla B1/B2** opisano w [instrukcji zabezpieczeń](../docs/SECURITY.md).
+**Studio B1/B2** korzysta z profilu `tpsim` w [secure-device-factory](https://github.com/piotrtrz/secure-device-factory)
+do kompilacji PROD, podpisywania i przygotowywania aktualizacji.
+
 Obrazy `Studio_B1.*.bin` przechowywane w Git to archiwalne DEV sprzed zmian
 w obsłudze UART i numeru seryjnego. Aby użyć bieżącego DEV, najpierw uruchom
 `sh flash-image.sh` w katalogu bench. Skrypt zapisze obrazy i sumy kontrolne
