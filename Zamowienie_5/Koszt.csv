@@ -1,0 +1,16 @@
+﻿Oznaczenia;MPN;JLCPCB;Biblioteka;Montaż 5 PCB;Z zapasem JLCPCB;Stan overseasStockCount;Status katalogowy;USD/szt. orientacyjnie;USD z zapasem orientacyjnie;Źródło
+C1,C6,C8;CC0603KRX7R9BB104;C14663;base;15;30;35845450;InStock;0.0044;0.1320;https://jlcpcb.com/partdetail/C14663
+C2;CL21A106KAYNNNE;C15850;base;5;20;8518423;InStock;0.022;0.440;https://jlcpcb.com/partdetail/C15850
+C5,C7;CL21A225KBQNNNE;C377773;base;10;20;983112;InStock;0.0274;0.5480;https://jlcpcb.com/partdetail/C377773
+C3;CL10A105KB8NNNC;C15849;base;5;20;12423615;InStock;0.0087;0.1740;https://jlcpcb.com/partdetail/C15849
+C4;CL10A475KO8NNNC;C19666;base;5;20;3182440;InStock;0.0136;0.2720;https://jlcpcb.com/partdetail/C19666
+D1;KT-0805Y;C2296;base;5;20;735575;InStock;0.0148;0.2960;https://jlcpcb.com/partdetail/C2296
+D2,D3,D4;TPD1E10B06DPYR;C48260;expand;15;23;466;InStock;0.06;1.38;https://jlcpcb.com/partdetail/C48260
+J1;GT-USB-7010ASV;C2988369;expand;5;7;130260;InStock;0.0829;0.5803;https://jlcpcb.com/partdetail/C2988369
+R1,R2,R3,R4,R6;0603WAF1002T5E;C25804;base;25;35;46278758;InStock;0.0017;0.0595;https://jlcpcb.com/partdetail/C25804
+R5,R9;0603WAF1001T5E;C21190;base;10;20;32869997;InStock;0.0015;0.0300;https://jlcpcb.com/partdetail/C21190
+R7,R8;0603WAF5101T5E;C23186;base;10;20;12583958;InStock;0.0015;0.0300;https://jlcpcb.com/partdetail/C23186
+SW1;TS-1187A-B-A-B;C318884;base;5;13;665402;InStock;0.0196;0.2548;https://jlcpcb.com/partdetail/C318884
+U1;ESP32-C3-WROOM-02-N4;C2934560;expand;5;5;12584;InStock;3.0255;15.1275;https://jlcpcb.com/partdetail/C2934560
+U2;DS8572-33S5;C48533032;expand;5;10;3892;InStock;0.0388;0.3880;https://jlcpcb.com/partdetail/C48533032
+U4;TLV803EA30DBZR;C5218924;expand;5;5;11540;InStock;0.4039;2.0195;https://jlcpcb.com/partdetail/C5218924

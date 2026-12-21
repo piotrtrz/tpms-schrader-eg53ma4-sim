@@ -1,5 +1,7 @@
 # TPMS Studio B3.3
 
+**[Zamówienie 5 sztuk z dostępnym zamiennikiem U2](Zamowienie_5/README.md)** · Osobny komplet plików dla DS8572. Tabela poniżej opisuje wariant bazowy.
+
 Symulator czterech czujników Schrader EG53MA4 na ESP32-C3. **Po włączeniu od razu nadaje.** Używaj wyłącznie na izolowanym stanowisku testowym. [Zasady prób](Dokumentacja/SAFETY.md).
 
 **Przed zamówieniem** wydrukuj [przymiar](Dokumentacja/Fit_B3.pdf) w skali 100% i sprawdź moduł CC1101. Pasowanie fizycznych próbek pozostaje do potwierdzenia. Na jednej płytce montuje się jedno radio, RED albo BLUE.

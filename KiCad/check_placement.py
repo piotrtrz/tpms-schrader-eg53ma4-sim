@@ -1,5 +1,6 @@
 """Cross-check Studio CPL against KiCad's metric Gerber X2 flashes and USB holes."""
 import csv
+import sys
 from math import cos, dist, radians, sin
 from pathlib import Path
 import re
@@ -7,8 +8,9 @@ import xml.etree.ElementTree as ET
 from zipfile import ZipFile
 
 root = Path(__file__).resolve().parent
-folder = root.parent / "JLCPCB"
-with (folder / "CPL_B3.csv").open(encoding="utf-8-sig") as f:
+variant = "--order5" in sys.argv
+folder = root.parent / ("Zamowienie_5" if variant else "JLCPCB")
+with (folder / ("CPL_5.csv" if variant else "CPL_B3.csv")).open(encoding="utf-8-sig") as f:
     cpl = {r["Designator"]: r for r in csv.DictReader(f)}
 with ZipFile(folder / "FAB_B3_DFM.zip") as fab:
     copper = fab.read("Studio-F_Cu.gtl").decode()
@@ -51,6 +53,9 @@ for i in range(9):  # C2934560
 check("U1", 19, .96, .2)  # centre of the exposed ground pad
 # C51118 land patterns have different toe lengths. Check the lead rows and pitch.
 for pin, x, y in [(1,-.95,1.3), (2,0,1.3), (3,.95,1.3), (4,.95,-1.3), (5,-.95,-1.3)]:
+    if variant:
+        # EasyEDA C48533032 has pin 1 at (+1.294, +0.951) in Y-down coordinates.
+        x, y = (1.294 if pin <= 3 else -1.294), -x
     check("U2", pin, x, y, .17)
 for pin, x in [("A4",-2.4), ("A5",-1.25), ("B5",1.75), ("B4",2.4)]:  # C2988369
     check("J1", pin, x, -2.4)
@@ -83,9 +88,11 @@ for ref, expected in {
 }.items():
     for pin, name in enumerate(expected.split(), 1):
         assert nodes[ref, str(pin)] == name, (ref, pin)
-with (folder / "BOM_B3.csv").open(encoding="utf-8-sig") as f:
+with (folder / ("BOM_5.csv" if variant else "BOM_B3.csv")).open(encoding="utf-8-sig") as f:
     codes = {ref: row["LCSC Part #"] for row in csv.DictReader(f)
              for ref in row["Designator"].split(",")}
+if variant:
+    assert codes["U2"] == "C48533032" and codes["C5"] == codes["C7"] == "C377773"
 assert codes.keys() == cpl.keys()
 assert codes["C4"] == "C19666" and codes["U4"] == "C5218924"
 assert all(codes[ref] == "C48260" for ref in ("D2", "D3", "D4"))
