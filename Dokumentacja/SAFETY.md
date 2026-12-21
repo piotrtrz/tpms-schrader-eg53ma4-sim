@@ -7,7 +7,7 @@ This device generates data it does not measure in the tyres. The default
 the warning light not to alert about a real puncture, pressure loss or tyre
 damage.
 
-- Operate Studio on an isolated test bench only. Transmission starts on power-up.
+- Operate Studio on an isolated test bench only. B3 starts transmission on power-up. The s2mini profile starts with CC1101 transmission idle.
 - Do not use while driving. Studio cannot replace working TPMS sensors.
 - Check tyre pressure independently with a gauge.
 

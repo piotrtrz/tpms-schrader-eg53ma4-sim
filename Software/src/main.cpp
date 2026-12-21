@@ -180,7 +180,12 @@ bool start() {
   server.on("/api/state", HTTP_POST, change);
   server.begin();
   wifiWindow.since = millis();
+#ifdef STUDIO_S2_MINI
+  ready = radio_init(&profile);
+  if (!ready) studio.stop(Mode::Fault);
+#else
   studio.periodic(wifiWindow.since, true);
+#endif
   return true;
 }
 
@@ -229,7 +234,9 @@ void setup() {
 #ifndef STUDIO_PROD
   Serial.begin(115200);
 #endif
+#ifndef STUDIO_S2_MINI
   wakeConfigured = esp_sleep_enable_gpio_wakeup() == ESP_OK;
+#endif  // Keep native USB CDC available on the S2 Mini.
   if (!start()) {
     WiFi.mode(WIFI_OFF);
     for (;;) {

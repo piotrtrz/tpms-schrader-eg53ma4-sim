@@ -1,5 +1,7 @@
 # Studio B3.3 na ESP32-C3
 
+Dla WEMOS S2 Mini z USB-C użyj [instrukcji prototypu](../Dokumentacja/S2Mini/README.md) i profilu `pio run -e s2mini`. Ten wariant sprawdza CC1101 przy starcie i czeka na polecenie wysyłki. Opis poniżej dotyczy C3.
+
 ## Kompilacja i testy
 
 Polecenia uruchom z katalogu `Software/`. PlatformIO 6.1.18 pobiera sterownik SmartRC wskazany w [konfiguracji](platformio.ini).

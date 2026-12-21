@@ -53,6 +53,9 @@ bool radio_init(const settings_t *cfg)
     ELECHOUSE_cc1101.setPktFormat(0);
     ELECHOUSE_cc1101.setLengthConfig(0);
     ELECHOUSE_cc1101.setPacketLength(TPMS_TX_BYTES);
+#ifdef STUDIO_S2_MINI
+    if (ELECHOUSE_cc1101.SpiReadReg(CC1101_PKTLEN) != TPMS_TX_BYTES) return false;
+#endif
     radio_ok = true;
     return true;
 }

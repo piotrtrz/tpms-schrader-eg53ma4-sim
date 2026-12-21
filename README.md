@@ -1,5 +1,9 @@
 # TPMS Studio B3.3
 
+**[Krótsze obudowy S2 Mini z USB-C przy ściance](Dokumentacja/S2Kompakt/README.md)** · [Połowa płytki](Dokumentacja/S2Kompakt/Polowa.svg) · [W jednej linii](Dokumentacja/S2Kompakt/Liniowa.svg)
+
+**[Prototyp ze zdjęć — S2 Mini, E07 z SMA, płytka 50 × 70 mm](Dokumentacja/S2Mini/README.md)** · [Rysunek połączeń](Dokumentacja/S2Mini/Montaz.svg) · [Obudowa](Obudowa/S2Mini/). Profil `s2mini` startuje bez wysyłki CC1101. Dalszy opis dotyczy B3 na C3.
+
 **[Zamówienie 5 sztuk z dostępnym zamiennikiem U2](Zamowienie_5/README.md)** · Osobny komplet plików dla DS8572. Tabela poniżej opisuje wariant bazowy.
 
 Symulator czterech czujników Schrader EG53MA4 na ESP32-C3. **Po włączeniu od razu nadaje.** Używaj wyłącznie na izolowanym stanowisku testowym. [Zasady prób](Dokumentacja/SAFETY.md).
